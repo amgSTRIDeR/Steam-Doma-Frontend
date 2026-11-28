@@ -1,0 +1,83 @@
+@use '../../styles/variables' as sd;
+
+.text-field {
+  display: grid;
+  gap: sd.space(4);
+  min-width: 0;
+
+  &__label {
+    color: sd.color(muted);
+    @include sd.text(caption);
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    gap: sd.space(8);
+    min-width: 0;
+    min-height: sd.component(control-height-md);
+    padding: 0 sd.space(12);
+    color: sd.color(muted);
+    background: sd.color(raised);
+    border: 1px solid sd.color(border);
+    border-radius: sd.radius(md);
+    transition: border-color sd.component(transition-fast);
+
+    &:focus-within {
+      border-color: sd.color(primary);
+    }
+  }
+
+  &__adornment {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+
+    svg {
+      width: sd.component(icon-size-sm);
+      height: sd.component(icon-size-sm);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: sd.space(8) 0;
+    color: sd.color(text);
+    background: transparent;
+    border: 0;
+    outline: none;
+    @include sd.text(body-m);
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: sd.color(muted);
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    &[type='number'] {
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+    }
+  }
+
+  @media (max-width: sd.breakpoints(smallTablet)) {
+    &__input {
+      font-size: 1rem;
+    }
+  }
+}
