@@ -6,6 +6,18 @@ export default function PrivacyPolicy() {
   const { t } = useTranslation();
   const email = t('privacyPolicy.email');
 
+  const renderTextWithEmail = (text: string) =>
+    text.split(email).flatMap((part, index) =>
+      index === 0
+        ? [part]
+        : [
+            <a key={index} href={`mailto:${email}`} className="privacy__link">
+              {email}
+            </a>,
+            part,
+          ],
+    );
+
   return (
     <div className="privacy">
       <Container>
@@ -27,7 +39,7 @@ export default function PrivacyPolicy() {
 
                 {paragraphs.map((text, index) => (
                   <p key={index} className="privacy__text">
-                    {text}
+                    {renderTextWithEmail(text)}
                   </p>
                 ))}
 
