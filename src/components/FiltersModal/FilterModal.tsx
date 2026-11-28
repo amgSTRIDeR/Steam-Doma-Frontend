@@ -1,6 +1,12 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent, PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import Button from '../Button/Button';
+import Icon from '../Icon/Icon';
+import Modal from '../Modal/Modal';
+import Tag from '../Tag/Tag';
+import { tagClassName } from '../Tag/tagClassName';
+import TextField from '../TextField/TextField';
 import styles from './_filter-modal.module.scss';
 import { createDefaultFilters, MAX_PRICE, MIN_PRICE } from './filterTypes';
 import type {
@@ -67,28 +73,6 @@ const toPriceText = (price: PriceRange) => ({
   min: price.min.toFixed(2),
   max: price.max.toFixed(2),
 });
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
-      <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="m6 6 12 12M18 6 6 18"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 interface FilterSectionProps {
   title: string;
@@ -183,27 +167,28 @@ function FilterSection({
           </span>
         )}
       </div>
-      <div className={styles.search}>
-        <SearchIcon />
-        <input
-          type="search"
-          aria-label={searchLabel}
-          placeholder={searchLabel}
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-          autoComplete="off"
-        />
-        {query && (
-          <button
-            className={styles.clearSearch}
-            type="button"
-            aria-label={t('filtersModal.clearSearch', { title })}
-            onClick={() => onQueryChange('')}
-          >
-            <CloseIcon />
-          </button>
-        )}
-      </div>
+      <TextField
+        type="search"
+        aria-label={searchLabel}
+        placeholder={searchLabel}
+        value={query}
+        onChange={(event) => onQueryChange(event.target.value)}
+        autoComplete="off"
+        startAdornment={<Icon name="icon-search" />}
+        endAdornment={
+          query && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="icon-close"
+              iconOnly
+              className={styles.clearSearch}
+              aria-label={t('filtersModal.clearSearch', { title })}
+              onClick={() => onQueryChange('')}
+            />
+          )
+        }
+      />
       <div
         className={`${styles.optionsViewport} ${expanded ? styles.optionsExpanded : ''}`}
         ref={optionsViewportRef}
@@ -211,15 +196,14 @@ function FilterSection({
         {visibleOptions.length ? (
           <div className={styles.options} role="group" aria-labelledby={titleId}>
             {displayedOptions.map(({ id, label }) => (
-              <button
+              <Tag
                 key={id}
-                type="button"
                 className={styles.chip}
-                aria-pressed={selected.includes(id)}
+                pressed={selected.includes(id)}
                 onClick={() => onToggle(id)}
               >
                 {label}
-              </button>
+              </Tag>
             ))}
           </div>
         ) : (
@@ -240,7 +224,7 @@ function FilterSection({
         {!!visibleOptions.length && !expanded && (
           <div className={styles.measure} ref={measureRef} aria-hidden="true">
             {visibleOptions.map(({ id, label }) => (
-              <span key={id} className={styles.chip}>
+              <span key={id} className={tagClassName('neutral', styles.chip)}>
                 {label}
               </span>
             ))}
@@ -350,22 +334,19 @@ function PriceFilter({ price, text, onTextChange, onCommit, onRangeChange }: Pri
       </div>
       <div className={styles.priceInputs}>
         {(['min', 'max'] as const).map((bound) => (
-          <label key={bound} className={styles.priceField}>
-            <span>{bound === 'min' ? t('filtersModal.from') : t('filtersModal.to')}</span>
-            <span className={styles.priceInputWrap}>
-              <span aria-hidden="true">$</span>
-              <input
-                type="number"
-                inputMode="decimal"
-                min={MIN_PRICE}
-                max={MAX_PRICE}
-                step={PRICE_STEP}
-                value={text[bound]}
-                onChange={(event) => onTextChange(bound, event.target.value)}
-                onBlur={onCommit}
-              />
-            </span>
-          </label>
+          <TextField
+            key={bound}
+            label={bound === 'min' ? t('filtersModal.from') : t('filtersModal.to')}
+            startAdornment="$"
+            type="number"
+            inputMode="decimal"
+            min={MIN_PRICE}
+            max={MAX_PRICE}
+            step={PRICE_STEP}
+            value={text[bound]}
+            onChange={(event) => onTextChange(bound, event.target.value)}
+            onBlur={onCommit}
+          />
         ))}
       </div>
     </section>
@@ -380,50 +361,23 @@ const emptyQueries = (): Record<FilterGroup, string> => ({
 
 export function FilterModal({ open, options, value, onApply, onClose }: FilterModalProps) {
   const { t } = useTranslation();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const backdropDown = useRef(false);
+  const formId = useId();
+  const wasOpen = useRef(false);
   const lastEdited = useRef<keyof PriceRange>('min');
-  const titleId = useId();
   const [draft, setDraft] = useState(() => copyFilters(value));
   const [queries, setQueries] = useState(emptyQueries);
   const [priceText, setPriceText] = useState(() => toPriceText(normalizePrice(value.price)));
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) {
+    if (open && !wasOpen.current) {
       const initial = copyFilters(value);
       setDraft(initial);
       setPriceText(toPriceText(initial.price));
       setQueries(emptyQueries());
       lastEdited.current = 'min';
-      backdropDown.current = false;
-      dialog.showModal();
-      contentRef.current?.scrollTo({ top: 0 });
-    } else if (!open && dialog.open) {
-      dialog.close();
     }
+    wasOpen.current = open;
   }, [open, value]);
-
-  useEffect(() => {
-    if (!open) return;
-    const body = document.body;
-    const previousOverflow = body.style.overflow;
-    const previousPaddingRight = body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const currentPaddingRight = Number.parseFloat(window.getComputedStyle(body).paddingRight) || 0;
-
-    body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`;
-    }
-
-    return () => {
-      body.style.overflow = previousOverflow;
-      body.style.paddingRight = previousPaddingRight;
-    };
-  }, [open]);
 
   function toggle(group: FilterGroup, id: string) {
     setDraft((previous) => ({
@@ -487,64 +441,45 @@ export function FilterModal({ open, options, value, onApply, onClose }: FilterMo
   }
 
   return (
-    <dialog
-      ref={dialogRef}
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={t('filtersModal.title')}
+      closeLabel={t('filtersModal.close')}
+      size="lg"
       className={styles.dialog}
-      aria-labelledby={titleId}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-      onPointerDown={(event) => {
-        backdropDown.current = event.target === event.currentTarget;
-      }}
-      onClick={(event) => {
-        if (backdropDown.current && event.target === event.currentTarget) onClose();
-        backdropDown.current = false;
-      }}
-    >
-      <form className={styles.form} onSubmit={apply} noValidate>
-        <header className={styles.header}>
-          <h2 id={titleId}>{t('filtersModal.title')}</h2>
-          <button
-            type="button"
-            className={styles.close}
-            aria-label={t('filtersModal.close')}
-            onClick={onClose}
-          >
-            <CloseIcon />
-          </button>
-        </header>
-        <div className={styles.content} ref={contentRef}>
-          {GROUPS.map(({ key, titleKey, searchKey }) => (
-            <FilterSection
-              key={key}
-              title={t(titleKey)}
-              searchLabel={t(searchKey)}
-              options={options[key]}
-              selected={draft[key]}
-              query={queries[key]}
-              onQueryChange={(query) => setQueries((previous) => ({ ...previous, [key]: query }))}
-              onToggle={(id) => toggle(key, id)}
-            />
-          ))}
-          <PriceFilter
-            price={draft.price}
-            text={priceText}
-            onTextChange={changePriceText}
-            onCommit={() => setPrice(resolvePrice())}
-            onRangeChange={changeRange}
-          />
-        </div>
-        <footer className={styles.footer}>
-          <button className={styles.reset} type="button" onClick={reset}>
+      footer={
+        <div className={styles.footer}>
+          <Button variant="secondary" size="lg" onClick={reset}>
             {t('filtersModal.reset')}
-          </button>
-          <button className={styles.apply} type="submit">
+          </Button>
+          <Button type="submit" form={formId} size="lg">
             {t('filtersModal.apply')}
-          </button>
-        </footer>
+          </Button>
+        </div>
+      }
+    >
+      <form id={formId} className={styles.content} onSubmit={apply} noValidate>
+        {GROUPS.map(({ key, titleKey, searchKey }) => (
+          <FilterSection
+            key={key}
+            title={t(titleKey)}
+            searchLabel={t(searchKey)}
+            options={options[key]}
+            selected={draft[key]}
+            query={queries[key]}
+            onQueryChange={(query) => setQueries((previous) => ({ ...previous, [key]: query }))}
+            onToggle={(id) => toggle(key, id)}
+          />
+        ))}
+        <PriceFilter
+          price={draft.price}
+          text={priceText}
+          onTextChange={changePriceText}
+          onCommit={() => setPrice(resolvePrice())}
+          onRangeChange={changeRange}
+        />
       </form>
-    </dialog>
+    </Modal>
   );
 }
