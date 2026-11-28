@@ -153,5 +153,61 @@
         ]
       }
     }
+  },
+  "game": {
+    "free": "Free",
+    "noPrice": "Price not available",
+    "originalPrice": "Price before discount:"
+  },
+  "gameDetails": {
+    "title": "About the game",
+    "close": "Close game details",
+    "loading": "Loading game details…",
+    "loadError": "Could not load game details.",
+    "retry": "Retry",
+    "notFound": "Game not found.",
+    "media": "Trailers and screenshots",
+    "trailer": "Trailer: {{name}}",
+    "trailerFallback": "Trailer {{index}}",
+    "screenshot": "Screenshot {{index}}",
+    "genres": "Genres",
+    "addToCart": "Add to cart",
+    "developer": "Developer",
+    "publisher": "Publisher",
+    "releaseDate": "Release date",
+    "comingSoon": "Coming soon",
+    "platforms": "Platforms",
+    "reviews": "Recommendations",
+    "website": "Game website",
+    "features": "Features",
+    "requirements": "Minimum system requirements"
+  },
+  "showcase": {
+    "title": "Steam At Home · UI Components",
+    "description": "Shared app components on mock data.",
+    "buttons": "Buttons",
+    "editGame": "Edit game",
+    "wishlist": "Add to wishlist",
+    "close": "Close",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "disabled": "Disabled",
+    "statuses": "Statuses and filters",
+    "singlePlayer": "Single-player",
+    "paid": "Paid",
+    "error": "Error",
+    "toggleHint": "Toggle tags (click to select):",
+    "fields": "Fields and forms",
+    "gameTitle": "Game title",
+    "price": "Price, USD",
+    "search": "Search",
+    "searchPlaceholder": "Find a game",
+    "clear": "Clear search",
+    "cards": "Catalog cards",
+    "cardsHint": "Click a card to open the game details.",
+    "modals": "Modals",
+    "openGame": "Game details",
+    "addedToCart": "“{{name}}” added to cart (demo)."
   }
 }
