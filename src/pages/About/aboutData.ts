@@ -67,7 +67,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       {
         labelKey: 'RS School',
-        url: 'https://rs.school',
+        url: 'https://rs.school/',
         isExternal: true,
       },
     ],
@@ -77,12 +77,12 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       {
         labelKey: 'footer.globeFrontend',
-        url: 'https://github.com...',
+        url: 'https://github.com/amgSTRIDeR/Steam-Doma-Frontend',
         isExternal: true,
       },
       {
         labelKey: 'footer.globeBackend',
-        url: 'https://github.com...',
+        url: 'https://github.com/amgSTRIDeR/Steam-Doma-Backend',
         isExternal: true,
       },
     ],
@@ -104,12 +104,17 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       {
         labelKey: 'Steam Dataset 2025',
-        url: 'https://...',
+        url: 'https://github.com/vintagedon/steam-dataset-2025',
+        isExternal: true,
+      },
+      {
+        labelKey: 'Donald Fountain (VintageDon)',
+        url: 'https://github.com/vintagedon',
         isExternal: true,
       },
       {
         labelKey: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
-        url: 'https://creativecommons.org',
+        url: 'https://creativecommons.org/licenses/by/4.0/',
         isExternal: true,
       },
     ],

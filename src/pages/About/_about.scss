@@ -188,8 +188,21 @@
       flex-shrink: 0;
     }
 
+    &-text {
+      white-space: pre-line;
+    }
+
     &-link {
       color: sd.color(sub);
+      overflow-wrap: anywhere;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &-copyright {
+      text-align: center;
     }
 
     &-links a + a::before {
