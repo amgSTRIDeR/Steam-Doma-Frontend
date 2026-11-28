@@ -9,6 +9,7 @@ import Cart from './pages/Cart/Cart';
 import GameDetails from './pages/GameDetails/GameDetails';
 import Profile from './pages/Profile/Profile';
 import Settings from './pages/Settings/Settings';
+import Components from './pages/Components/Components';
 import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy';
 import Login from './pages/Login/Login';
 import ApiErrorHandler from './components/ApiErrorHandler/ApiErrorHandler';
@@ -31,6 +32,8 @@ function App() {
             <Route path="/settings" element={<Settings />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/login" element={<Login />} />
+            {/* Hidden UI components reference, not linked in navigation. TODO: admins only. */}
+            <Route path="/components" element={<Components />} />
           </Route>
         </Routes>
         <ApiErrorHandler />
