@@ -1,7 +1,5 @@
 import Container from '../../components/Container/Container';
 import SidebarNavigation from '../SidebarNavigation/SidebarNavigation';
-import { genres } from '../../types/genres';
-import SidebarGenres from './SidebarGenres';
 import SidebarAccount from './SidebarAccount';
 
 export default function Sidebar() {
@@ -10,7 +8,6 @@ export default function Sidebar() {
       <Container>
         <div className="sidebar__inner">
           <SidebarNavigation />
-          <SidebarGenres genres={genres} />
           <SidebarAccount />
         </div>
       </Container>
