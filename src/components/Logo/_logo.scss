@@ -8,6 +8,7 @@
   flex-basis: 178px;
 
   @media (max-width: sd.breakpoints(smallDesktop)) {
+    flex-basis: auto;
     gap: 5px;
   }
 
@@ -20,6 +21,11 @@
     height: sd.space(32);
     color: sd.color(logo);
     transition: 0.3s;
+
+    @media (max-width: sd.breakpoints(smallTablet)) {
+      width: 24px;
+      height: 24px;
+    }
   }
 
   &__title {
@@ -29,6 +35,10 @@
     line-height: 1.2;
     color: sd.color(logoTitle);
     transition: 0.3s;
+
+    @media (max-width: sd.breakpoints(smallTablet)) {
+      font-size: 18px;
+    }
   }
 
   &:hover {

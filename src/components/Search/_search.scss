@@ -13,6 +13,10 @@
     right: 105px;
   }
 
+  @media (max-width: sd.breakpoints(smallTablet)) {
+    right: 84px;
+  }
+
   &__label {
     @include sd.visuallyHidden();
   }
