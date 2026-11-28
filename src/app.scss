@@ -13,6 +13,7 @@
 @use './pages/About/about';
 @use './components//Breadcrumbs/breadcrumbs';
 @use './pages/PrivacyPolicy/privacyPolicy';
+@use './components/ApiErrorHandler/apiErrorHandler';
 
 @include sd.foundation();
 
