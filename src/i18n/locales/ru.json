@@ -13,7 +13,8 @@
     "placeholder": "Поиск по играм..."
   },
   "catalog": {
-    "eyebrow": "КАТАЛОГ / STEAM DATASET 2025",
+    "breadcrumbsLink1": "Главная",
+    "breadcrumbsLink2": "Каталог",
     "title": "Каталог игр",
     "description": "Поиск, фильтры и сортировка",
     "filterButton": "Фильтры",

@@ -13,7 +13,8 @@
     "placeholder": "Search games..."
   },
   "catalog": {
-    "eyebrow": "CATALOG / STEAM DATASET 2025",
+    "breadcrumbsLink1": "Home",
+    "breadcrumbsLink2": "Catalog",
     "title": "Game catalog",
     "description": "Search, filters, and sorting",
     "filterButton": "Filters",

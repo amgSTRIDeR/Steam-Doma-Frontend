@@ -6,6 +6,7 @@ import Button from '../../components/Button/Button';
 import { FilterModal } from '../../components/FiltersModal/FilterModal';
 import { createDefaultFilters } from '../../components/FiltersModal/filterTypes';
 import type { CatalogFilters, FilterOptions } from '../../components/FiltersModal/filterTypes';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import './_catalog.scss';
 
 interface FilterItem {
@@ -57,7 +58,12 @@ export default function Catalog() {
   return (
     <section className="catalog" aria-labelledby="catalog-title">
       <header className="catalog__header">
-        <p className="catalog__eyebrow">{t('catalog.eyebrow')}</p>
+        <Breadcrumbs
+          items={[
+            { label: 'catalog.breadcrumbsLink1', to: '/home' },
+            { label: 'catalog.breadcrumbsLink2' },
+          ]}
+        />
         <h1 className="catalog__title" id="catalog-title">
           {t('catalog.title')}
         </h1>
