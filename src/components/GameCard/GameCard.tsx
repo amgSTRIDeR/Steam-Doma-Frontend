@@ -7,11 +7,18 @@ import { getGamePrice } from '../../utils/price';
 export interface GameCardProps {
   game: GameCardData;
   onSelect?: (gameId: string) => void;
+  onPreview?: (gameId: string) => void;
   maxGenres?: number;
   className?: string;
 }
 
-export default function GameCard({ game, onSelect, maxGenres = 2, className }: GameCardProps) {
+export default function GameCard({
+  game,
+  onSelect,
+  onPreview,
+  maxGenres = 2,
+  className,
+}: GameCardProps) {
   const { t } = useTranslation();
   const price = getGamePrice(game);
   const genres = game.genres
@@ -24,6 +31,8 @@ export default function GameCard({ game, onSelect, maxGenres = 2, className }: G
       className={['game-card', onSelect && 'game-card--interactive', className]
         .filter(Boolean)
         .join(' ')}
+      onPointerEnter={onPreview && (() => onPreview(game.id))}
+      onFocus={onPreview && (() => onPreview(game.id))}
     >
       <div className="game-card__media">
         {game.headerImage ? (

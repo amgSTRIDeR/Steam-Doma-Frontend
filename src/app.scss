@@ -19,6 +19,7 @@
 @use './components/TextField/textField';
 @use './components/Modal/modal';
 @use './components/GameCard/gameCard';
+@use './components/GameSlider/gameSlider';
 @use './components/GameDetailsModal/gameDetailsModal';
 @use './pages/Components/components';
 
@@ -41,7 +42,15 @@
   color: sd.color(text);
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 main {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: auto 1fr;
 
