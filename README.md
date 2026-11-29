@@ -82,6 +82,9 @@ npm run dev
 http://localhost:5173
 ```
 
+Страница демонстрации UI-компонентов доступна по адресу `http://localhost:5173/components`
+только в режиме разработки.
+
 ### Подключение к backend
 
 GraphQL API задаётся переменной `VITE_GRAPHQL_URL`; удалённый endpoint указан в `.env.example`.
