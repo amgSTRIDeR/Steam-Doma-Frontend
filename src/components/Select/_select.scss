@@ -1,0 +1,43 @@
+@use '../../styles/variables' as sd;
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.25rem;
+
+  &__label {
+    @include sd.visuallyHidden();
+  }
+
+  &__wrapper {
+    width: fit-content;
+    position: relative;
+  }
+
+  &__input {
+    width: 260px;
+    color: sd.color(text);
+    background: sd.color(raised);
+    padding: 10px 36px 10px 20px;
+    border-radius: sd.radius(md);
+    border: 1px solid sd.color(navBorder);
+    transition: 0.5s ease-in;
+
+    &::placeholder {
+      font-family: sd.$sd-font-family;
+      color: sd.color(sub);
+      @include sd.text(caption);
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    right: sd.space(8);
+    top: 50%;
+    transform: translateY(-50%);
+    width: sd.space(16);
+    height: sd.space(16);
+    cursor: pointer;
+  }
+}

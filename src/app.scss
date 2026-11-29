@@ -21,6 +21,7 @@
 @use './components/GameCard/gameCard';
 @use './components/GameDetailsModal/gameDetailsModal';
 @use './pages/Components/components';
+@use './components/Select/select';
 
 @include sd.foundation();
 

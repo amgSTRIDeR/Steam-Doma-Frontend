@@ -1,22 +1,6 @@
 @use '../../styles/variables' as sd;
 
 .search {
-  position: absolute;
-  top: 0;
-  right: 335px;
-
-  @media (max-width: sd.breakpoints(smallDesktop)) {
-    right: 230px;
-  }
-
-  @media (max-width: sd.breakpoints(tablet)) {
-    right: 105px;
-  }
-
-  @media (max-width: sd.breakpoints(smallTablet)) {
-    right: 84px;
-  }
-
   &__label {
     @include sd.visuallyHidden();
   }

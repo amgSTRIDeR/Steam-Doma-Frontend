@@ -20,7 +20,15 @@
     "filterButton": "Фильтры",
     "loadingFilters": "Загружаем фильтры…",
     "loadError": "Не удалось загрузить фильтры каталога.",
-    "retry": "Повторить"
+    "retry": "Повторить",
+    "searchPlaceholder": "Поиск по названию игры...",
+    "searchLabelText": "Введите название игры",
+    "sortLabel": "Сортировка",
+    "sortPopular": "популярные",
+    "sortPriceAsc": "сначала дешевле",
+    "sortPriceDesc": "сначала дороже",
+    "sortNew": "сначала новые",
+    "applyBtn": "Применить"
   },
   "filtersModal": {
     "title": "Фильтры",

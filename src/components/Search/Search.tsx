@@ -2,13 +2,20 @@ import type { ChangeEventHandler } from 'react';
 import Icon from '../Icon/Icon';
 
 export interface SearchProps {
+  readonly value: string;
   readonly placeholder: string;
   readonly labelText?: string;
   readonly name: string;
   readonly onChangeHandler: ChangeEventHandler<HTMLInputElement>;
 }
 
-export default function Search({ placeholder, name, labelText, onChangeHandler }: SearchProps) {
+export default function Search({
+  value,
+  placeholder,
+  name,
+  labelText,
+  onChangeHandler,
+}: SearchProps) {
   return (
     <div className="search">
       <label className="search__label" htmlFor={name}>
@@ -17,6 +24,7 @@ export default function Search({ placeholder, name, labelText, onChangeHandler }
       <div className="search__input-wrapper">
         <Icon name="icon-search" className="search__icon" />
         <input
+          value={value}
           className="search__input"
           type="search"
           id={name}
