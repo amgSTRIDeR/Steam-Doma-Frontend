@@ -48,7 +48,6 @@ export default function Catalog() {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery(CATALOG_FILTERS_QUERY);
   const [modalOpen, setModalOpen] = useState(false);
-  //const [filters, setFilters] = useState<CatalogFilters>(createDefaultFilters);
 
   const [toolbarState, setToolbarState] = useState<CatalogToolbarState>({
     search: '',
