@@ -172,6 +172,7 @@
     "screenshot": "Скриншот {{index}}",
     "genres": "Жанры",
     "addToCart": "В корзину",
+    "inCart": "В корзине",
     "developer": "Разработчик",
     "publisher": "Издатель",
     "releaseDate": "Дата выхода",

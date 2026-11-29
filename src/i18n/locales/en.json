@@ -172,6 +172,7 @@
     "screenshot": "Screenshot {{index}}",
     "genres": "Genres",
     "addToCart": "Add to cart",
+    "inCart": "In cart",
     "developer": "Developer",
     "publisher": "Publisher",
     "releaseDate": "Release date",
