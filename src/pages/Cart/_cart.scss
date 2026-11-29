@@ -1,0 +1,28 @@
+@use '../../styles/variables' as sd;
+
+.cart {
+  padding: sd.space(20);
+  background: sd.color(bg);
+
+  &__header {
+    margin-bottom: sd.space(48);
+  }
+
+  &__title {
+    margin-bottom: sd.space(20);
+  }
+
+  &__content {
+    display: flex;
+    gap: sd.space(20);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: sd.space(20);
+  }
+
+  &__list-item {
+  }
+}

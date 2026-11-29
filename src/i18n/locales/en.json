@@ -235,5 +235,12 @@
   "gameSlider": {
     "prev": "Previous games",
     "next": "Next games"
+  },
+  "cart": {
+    "breadcrumbsLink1": "Catalog",
+    "breadcrumbsLink2": "Shopping Cart",
+    "title": "Shopping Cart",
+    "subtitle": "games have been added to the shopping cart.",
+    "remove": "Remove"
   }
 }

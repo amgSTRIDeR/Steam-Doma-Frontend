@@ -8,6 +8,7 @@ import type { SelectOption } from '../../components/Select/Select';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import CatalogToolbar from './CatalogToolBar';
 import type { SortKey, CatalogToolbarState } from './CatalogToolBar';
+import { CATALOG_FILTERS_QUERY } from '../../queries/catalogFiltersQuery';
 
 import './_catalog.scss';
 

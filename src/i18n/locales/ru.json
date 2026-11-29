@@ -235,5 +235,12 @@
   "gameSlider": {
     "prev": "Предыдущие игры",
     "next": "Следующие игры"
+  },
+  "cart": {
+    "breadcrumbsLink1": "Главная",
+    "breadcrumbsLink2": "Корзина",
+    "title": "Корзина",
+    "subtitle": "игры добавлены в корзину.",
+    "remove": "Убрать"
   }
 }

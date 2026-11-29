@@ -14,6 +14,31 @@
     border-color sd.component(transition-fast),
     transform sd.component(transition-fast);
 
+  &--horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+
+    .game-card__media {
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .game-card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .game-card__actions {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+  }
+
   &__media {
     position: relative;
     display: grid;
