@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Button from '../../components/Button/Button';
 import { FilterModal } from '../../components/FiltersModal/FilterModal';
 import { createDefaultFilters } from '../../components/FiltersModal/filterTypes';
@@ -12,7 +13,11 @@ export default function Catalog() {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery(CATALOG_FILTERS_QUERY);
   const [modalOpen, setModalOpen] = useState(false);
-  const [filters, setFilters] = useState<CatalogFilters>(createDefaultFilters);
+  const [searchParams] = useSearchParams();
+  const [filters, setFilters] = useState<CatalogFilters>(() => {
+    const genre = searchParams.get('genre');
+    return { ...createDefaultFilters(), genres: genre ? [genre] : [] };
+  });
 
   const options: FilterOptions | undefined = data
     ? {
