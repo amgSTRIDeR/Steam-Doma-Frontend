@@ -43,12 +43,6 @@ const CATALOG_FILTERS_QUERY: TypedDocumentNode<CatalogFiltersData> = gql`
     }
   }
 `;
-/*
-interface CatalogToolbarState {
-  search: string;
-  sort: SortKey;
-  filters: CatalogFilters;
-} */
 
 export default function Catalog() {
   const { t } = useTranslation();
@@ -128,42 +122,7 @@ export default function Catalog() {
         onFilterClick={() => setModalOpen(true)}
         onApplyClick={handleApply}
       />
-      {/* <div className="catalog__toolbar">
-        <Button
-          variant="secondary"
-          size="lg"
-          icon="icon-filter"
-          className={[
-            'catalog__filter-button',
-            loading && 'catalog__filter-button--loading',
-            error && 'catalog__filter-button--error',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          aria-label={loading ? t('catalog.loadingFilters') : t('catalog.filterButton')}
-          aria-busy={loading}
-          disabled={loading || !options}
-          onClick={() => setModalOpen(true)}
-        >
-          {t('catalog.filterButton')}
-        </Button>
-        <Search
-          value={searchValue}
-          placeholder={t('catalog.searchPlaceholder')}
-          name="catalog-search"
-          labelText={t('catalog.searchLabelText')}
-          onChangeHandler={handleSearchChange}
-        />
-        <Select
-          id="sort"
-          label={t('catalog.sortLabel')}
-          className="select__input"
-          options={SORT_OPTIONS}
-          value={sort}
-          onChange={setSort}
-        />
-        <Button className="catalog__toolbar-apply-btn">{t('catalog.applyBtn')}</Button>
-      </div> */}
+
       {options && (
         <FilterModal
           open={modalOpen}
