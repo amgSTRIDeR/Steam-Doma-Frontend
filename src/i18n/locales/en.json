@@ -13,13 +13,22 @@
     "placeholder": "Search games..."
   },
   "catalog": {
-    "eyebrow": "CATALOG / STEAM DATASET 2025",
+    "breadcrumbsLink1": "Home",
+    "breadcrumbsLink2": "Catalog",
     "title": "Game catalog",
     "description": "Search, filters, and sorting",
     "filterButton": "Filters",
     "loadingFilters": "Loading filters…",
     "loadError": "Couldn't load catalog filters.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "searchPlaceholder": "Search by game name...",
+    "searchLabelText": "Enter the name of the game",
+    "sortLabel": "Sorting",
+    "sortPopular": "popular",
+    "sortPriceAsc": "price: low to high",
+    "sortPriceDesc": "price: high to low",
+    "sortNew": "newest",
+    "applyBtn": "Apply"
   },
   "filtersModal": {
     "title": "Filters",

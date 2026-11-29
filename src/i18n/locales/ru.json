@@ -13,13 +13,22 @@
     "placeholder": "Поиск по играм..."
   },
   "catalog": {
-    "eyebrow": "КАТАЛОГ / STEAM DATASET 2025",
+    "breadcrumbsLink1": "Главная",
+    "breadcrumbsLink2": "Каталог",
     "title": "Каталог игр",
     "description": "Поиск, фильтры и сортировка",
     "filterButton": "Фильтры",
     "loadingFilters": "Загружаем фильтры…",
     "loadError": "Не удалось загрузить фильтры каталога.",
-    "retry": "Повторить"
+    "retry": "Повторить",
+    "searchPlaceholder": "Поиск по названию игры...",
+    "searchLabelText": "Введите название игры",
+    "sortLabel": "Сортировка",
+    "sortPopular": "популярные",
+    "sortPriceAsc": "сначала дешевле",
+    "sortPriceDesc": "сначала дороже",
+    "sortNew": "сначала новые",
+    "applyBtn": "Применить"
   },
   "filtersModal": {
     "title": "Фильтры",

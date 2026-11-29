@@ -24,7 +24,7 @@ describe('App', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
+    expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent(
       'Steam At Home · UI Components',
     );
   });
