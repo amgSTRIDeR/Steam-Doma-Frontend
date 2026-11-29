@@ -9,6 +9,7 @@ export const ACCESS_DENIED_EVENT = 'apollo:access-denied';
 export const APOLLO_ERROR_EVENT = 'apollo:request-failed';
 export const CATALOG_FILTERS_ERROR_EVENT = 'apollo:catalog-filters-failed';
 export const AUTHENTICATED_CONTEXT = { requiresAuth: true } as const;
+export const SILENT_CONTEXT = { silent: true } as const;
 
 function dispatchWindowEvent(eventName: string): void {
   if (typeof window !== 'undefined') {
@@ -43,6 +44,8 @@ export function createApolloClient(fetchImplementation?: typeof fetch) {
       dispatchWindowEvent(AUTH_REQUIRED_EVENT);
     } else if (statusCode === 403 || graphQLErrorCodes.includes('FORBIDDEN')) {
       dispatchWindowEvent(ACCESS_DENIED_EVENT);
+    } else if (operation.getContext().silent === true) {
+      console.warn('[Apollo] Background request failed:', error);
     } else {
       console.error('[Apollo] GraphQL request failed:', error);
       dispatchWindowEvent(
