@@ -12,7 +12,12 @@ export default function About() {
     <div className="about">
       <Container>
         <header className="about__header">
-          <Breadcrumbs />
+          <Breadcrumbs
+            items={[
+              { label: 'about.breadcrumbsLink1', to: '/home' },
+              { label: 'about.breadcrumbsLink2' },
+            ]}
+          />
           <h1 className="about__title">{t('about.aboutTitle')}</h1>
           <div className="about__description">{t('about.aboutDescription')}</div>
         </header>
