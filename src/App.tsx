@@ -1,5 +1,6 @@
 import { ApolloProvider } from '@apollo/client/react';
 import { ThemeProvider } from './provider/ThemeProvider';
+import { CartProvider } from './provider/CartProvider';
 import { Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import Layout from './components/Layout/Layout';
@@ -23,30 +24,32 @@ function App() {
   return (
     <ApolloProvider client={apolloClient}>
       <ThemeProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<About />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/catalog" element={<Catalog />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/game/:id" element={<GameDetails />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/login" element={<Login />} />
-            {Components && (
-              <Route
-                path="/components"
-                element={
-                  <Suspense fallback={null}>
-                    <Components />
-                  </Suspense>
-                }
-              />
-            )}
-          </Route>
-        </Routes>
-        <ApiErrorHandler />
+        <CartProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<About />} />
+              <Route path="/home" element={<Home />} />
+              <Route path="/catalog" element={<Catalog />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/game/:id" element={<GameDetails />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/login" element={<Login />} />
+              {Components && (
+                <Route
+                  path="/components"
+                  element={
+                    <Suspense fallback={null}>
+                      <Components />
+                    </Suspense>
+                  }
+                />
+              )}
+            </Route>
+          </Routes>
+          <ApiErrorHandler />
+        </CartProvider>
       </ThemeProvider>
     </ApolloProvider>
   );

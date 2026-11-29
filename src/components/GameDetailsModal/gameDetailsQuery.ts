@@ -9,9 +9,7 @@ export interface GameDetailsVariables {
   id: string;
 }
 
-export const GAME_DETAILS_QUERY: TypedDocumentNode<GameDetailsData, GameDetailsVariables> = gql`
-  query GetGameDetails($id: ID!) {
-    game(id: $id) {
+export const GAME_DETAILS_FIELDS = `
       id
       name
       shortDescription
@@ -53,6 +51,10 @@ export const GAME_DETAILS_QUERY: TypedDocumentNode<GameDetailsData, GameDetailsV
       recommendationsTotal
       metacriticScore
       website
-    }
+`;
+
+export const GAME_DETAILS_QUERY: TypedDocumentNode<GameDetailsData, GameDetailsVariables> = gql`
+  query GetGameDetails($id: ID!) {
+    game(id: $id) {${GAME_DETAILS_FIELDS}    }
   }
 `;

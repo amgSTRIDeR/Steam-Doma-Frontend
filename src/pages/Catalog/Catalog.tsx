@@ -1,4 +1,3 @@
-import { gql, type TypedDocumentNode } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useState, type ChangeEventHandler } from 'react';
@@ -11,38 +10,6 @@ import CatalogToolbar from './CatalogToolBar';
 import type { SortKey, CatalogToolbarState } from './CatalogToolBar';
 
 import './_catalog.scss';
-
-interface FilterItem {
-  id: string;
-  name: string;
-}
-
-interface CatalogFiltersData {
-  catalogFilters: {
-    genres: FilterItem[];
-    categories: FilterItem[];
-    platforms: FilterItem[];
-  };
-}
-
-const CATALOG_FILTERS_QUERY: TypedDocumentNode<CatalogFiltersData> = gql`
-  query GetCategories {
-    catalogFilters {
-      genres {
-        id
-        name
-      }
-      categories {
-        id
-        name
-      }
-      platforms {
-        id
-        name
-      }
-    }
-  }
-`;
 
 export default function Catalog() {
   const { t } = useTranslation();

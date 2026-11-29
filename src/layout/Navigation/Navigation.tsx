@@ -6,10 +6,12 @@ import Search from '../../components/Search/Search';
 import Icon from '../../components/Icon/Icon';
 import BurgerButton from '../../components/BurgerBtn/BurgerBtn';
 import NavMenu from './NavMenu';
+import { useCart } from '../../hooks/useCart';
 
 export default function Navigation() {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const cartCount = useCart().items.length;
 
   useEffect(() => {
     document.body.classList.toggle('body_locked', isMenuOpen);
@@ -32,7 +34,7 @@ export default function Navigation() {
       />
       <NavLink to="/cart" className="nav__cart" aria-label={t('navigation.cart')}>
         <Icon className="nav__cart-icon" name="icon-cart" />
-        <span className="nav__cart-count">2</span>
+        {cartCount > 0 && <span className="nav__cart-count">{cartCount}</span>}
       </NavLink>
       <NavLink to="/profile" className="nav__user" aria-label={t('navigation.user')}>
         <Icon className="nav__user-icon" name="icon-user" />

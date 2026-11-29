@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ACCESS_DENIED_EVENT,
   AUTHENTICATED_CONTEXT,
+  APOLLO_ERROR_EVENT,
   AUTH_REQUIRED_EVENT,
+  SILENT_CONTEXT,
   createApolloClient,
 } from './apollo';
 import { GRAPHQL_URL } from './api';
@@ -112,6 +114,23 @@ describe('Apollo Client', () => {
       '[Apollo] GraphQL request failed:',
       expect.anything(),
     );
+    client.stop();
+  });
+
+  it('does not surface errors of silent background requests', async () => {
+    const fetchImplementation = vi.fn().mockRejectedValue(new TypeError('Network unavailable'));
+    const client = createApolloClient(fetchImplementation);
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const listener = vi.fn();
+    window.addEventListener(APOLLO_ERROR_EVENT, listener);
+
+    await expect(
+      client.query({ query: TEST_QUERY, fetchPolicy: 'network-only', context: SILENT_CONTEXT }),
+    ).rejects.toBeTruthy();
+
+    expect(listener).not.toHaveBeenCalled();
+    expect(consoleWarn).toHaveBeenCalledOnce();
+    window.removeEventListener(APOLLO_ERROR_EVENT, listener);
     client.stop();
   });
 

@@ -69,6 +69,16 @@ describe('GameDetailsModal', () => {
     expect(onAddToCart).toHaveBeenCalledWith(expect.objectContaining({ id: gameDetail.id }));
   });
 
+  it('shows an "in cart" state instead of the add button', async () => {
+    renderModal([{ request, result: { data: { game: gameDetail } } }], {
+      onAddToCart: vi.fn(),
+      isInCart: (id) => id === gameDetail.id,
+    });
+    const dialog = await screen.findByRole('dialog', { name: gameDetail.name });
+    expect(within(dialog).getByRole('button', { name: 'В корзине' })).toBeDisabled();
+    expect(within(dialog).queryByRole('button', { name: 'В корзину' })).not.toBeInTheDocument();
+  });
+
   it('shows the trailer first and switches between trailer and screenshots', async () => {
     renderModal([{ request, result: { data: { game: gameDetail } } }]);
     const dialog = await screen.findByRole('dialog', { name: gameDetail.name });

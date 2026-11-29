@@ -4,21 +4,24 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../../provider/ThemeProvider';
+import { CartProvider } from '../../provider/CartProvider';
 import Navigation from './Navigation';
 import Search from '../../components/Search/Search';
 
 function renderNavigation(initialEntry = '/') {
   return render(
     <ThemeProvider>
-      <MemoryRouter initialEntries={[initialEntry]}>
-        <Navigation />
+      <CartProvider>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <Navigation />
 
-        <Routes>
-          <Route path="/" element={<h1>О нас</h1>} />
-          <Route path="/home" element={<h1>Магазин</h1>} />
-          <Route path="/catalog" element={<h1>Каталог</h1>} />
-        </Routes>
-      </MemoryRouter>
+          <Routes>
+            <Route path="/" element={<h1>О нас</h1>} />
+            <Route path="/home" element={<h1>Магазин</h1>} />
+            <Route path="/catalog" element={<h1>Каталог</h1>} />
+          </Routes>
+        </MemoryRouter>
+      </CartProvider>
     </ThemeProvider>,
   );
 }

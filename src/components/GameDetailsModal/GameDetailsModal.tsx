@@ -28,9 +28,10 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 export interface GameDetailsContentProps {
   game: GameDetail;
   onAddToCart?: (game: GameDetail) => void;
+  inCart?: boolean;
 }
 
-export function GameDetailsContent({ game, onAddToCart }: GameDetailsContentProps) {
+export function GameDetailsContent({ game, onAddToCart, inCart = false }: GameDetailsContentProps) {
   const { t, i18n } = useTranslation();
   const price = getGamePrice(game);
   const platforms = (Object.keys(PLATFORM_LABELS) as (keyof GamePlatforms)[]).filter(
@@ -86,8 +87,13 @@ export function GameDetailsContent({ game, onAddToCart }: GameDetailsContentProp
             </span>
           </div>
           {onAddToCart && (
-            <Button icon="icon-cart" onClick={() => onAddToCart(game)}>
-              {t('gameDetails.addToCart')}
+            <Button
+              icon={inCart ? 'icon-check' : 'icon-cart'}
+              variant={inCart ? 'secondary' : 'primary'}
+              disabled={inCart}
+              onClick={() => onAddToCart(game)}
+            >
+              {inCart ? t('gameDetails.inCart') : t('gameDetails.addToCart')}
             </Button>
           )}
         </div>
@@ -159,9 +165,15 @@ export interface GameDetailsModalProps {
   gameId: string | null;
   onClose: () => void;
   onAddToCart?: (game: GameDetail) => void;
+  isInCart?: (gameId: string) => boolean;
 }
 
-export default function GameDetailsModal({ gameId, onClose, onAddToCart }: GameDetailsModalProps) {
+export default function GameDetailsModal({
+  gameId,
+  onClose,
+  onAddToCart,
+  isInCart,
+}: GameDetailsModalProps) {
   const { t } = useTranslation();
   const { data, loading, error, refetch } = useQuery(GAME_DETAILS_QUERY, {
     variables: { id: gameId ?? '' },
@@ -192,7 +204,14 @@ export default function GameDetailsModal({ gameId, onClose, onAddToCart }: GameD
       </p>
     );
   } else {
-    content = <GameDetailsContent key={game.id} game={game} onAddToCart={onAddToCart} />;
+    content = (
+      <GameDetailsContent
+        key={game.id}
+        game={game}
+        onAddToCart={onAddToCart}
+        inCart={isInCart?.(game.id) ?? false}
+      />
+    );
   }
 
   return (

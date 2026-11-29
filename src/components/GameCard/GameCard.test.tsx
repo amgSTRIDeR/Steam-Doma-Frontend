@@ -41,4 +41,14 @@ describe('GameCard', () => {
     rerender(<GameCard game={{ ...discountedGame, genres: [], priceMinor: null }} />);
     expect(screen.getByText('Цена не указана')).toBeInTheDocument();
   });
+
+  it('calls onPreview on hover and keyboard focus', () => {
+    const onPreview = vi.fn();
+    render(<GameCard game={discountedGame} onSelect={vi.fn()} onPreview={onPreview} />);
+
+    fireEvent.pointerEnter(screen.getByRole('article'));
+    fireEvent.focus(screen.getByRole('button', { name: 'The Witcher 3: Wild Hunt' }));
+    expect(onPreview).toHaveBeenCalledTimes(2);
+    expect(onPreview).toHaveBeenCalledWith('witcher-3');
+  });
 });

@@ -181,6 +181,7 @@
     "screenshot": "Screenshot {{index}}",
     "genres": "Genres",
     "addToCart": "Add to cart",
+    "inCart": "In cart",
     "developer": "Developer",
     "publisher": "Publisher",
     "releaseDate": "Release date",
@@ -218,5 +219,21 @@
     "modals": "Modals",
     "openGame": "Game details",
     "addedToCart": "“{{name}}” added to cart (demo)."
+  },
+  "home": {
+    "eyebrow": "DISCOVER NEW WORLDS",
+    "title": "Game store",
+    "description": "Games, genres, and special offers — all in one place.",
+    "featuredBadge": "Popular",
+    "viewGame": "View game",
+    "genresTitle": "Quick genre pick",
+    "recommendedTitle": "Recommended today",
+    "allCatalog": "Full catalog",
+    "loadError": "Couldn't load games.",
+    "retry": "Retry"
+  },
+  "gameSlider": {
+    "prev": "Previous games",
+    "next": "Next games"
   }
 }
