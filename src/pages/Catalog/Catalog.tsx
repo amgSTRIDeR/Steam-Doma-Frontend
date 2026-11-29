@@ -2,13 +2,14 @@ import { gql, type TypedDocumentNode } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useState, type ChangeEventHandler } from 'react';
-import Button from '../../components/Button/Button';
 import { FilterModal } from '../../components/FiltersModal/FilterModal';
 import { createDefaultFilters } from '../../components/FiltersModal/filterTypes';
 import type { CatalogFilters, FilterOptions } from '../../components/FiltersModal/filterTypes';
+import type { SelectOption } from '../../components/Select/Select';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
-import Search from '../../components/Search/Search';
-import Select, { type SelectOption } from '../../components/Select/Select';
+import CatalogToolbar from './CatalogToolBar';
+import type { SortKey, CatalogToolbarState } from './CatalogToolBar';
+
 import './_catalog.scss';
 
 interface FilterItem {
@@ -42,21 +43,56 @@ const CATALOG_FILTERS_QUERY: TypedDocumentNode<CatalogFiltersData> = gql`
     }
   }
 `;
-export type SortKey = 'popular' | 'price_asc' | 'price_desc' | 'new';
+/*
+interface CatalogToolbarState {
+  search: string;
+  sort: SortKey;
+  filters: CatalogFilters;
+} */
 
 export default function Catalog() {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery(CATALOG_FILTERS_QUERY);
   const [modalOpen, setModalOpen] = useState(false);
-  const [filters, setFilters] = useState<CatalogFilters>(createDefaultFilters);
-  const [searchValue, setSearchValue] = useState('');
-  const [sort, setSort] = useState<SortKey>('popular');
+  //const [filters, setFilters] = useState<CatalogFilters>(createDefaultFilters);
 
-  const handleSearchChange: ChangeEventHandler<HTMLInputElement> = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setSearchValue(event.target.value);
+  const [toolbarState, setToolbarState] = useState<CatalogToolbarState>({
+    search: '',
+    sort: 'popular',
+    filters: createDefaultFilters(),
+  });
+
+  const handleSearchChange: ChangeEventHandler<HTMLInputElement> = (event) => {
+    setToolbarState((prev) => ({
+      ...prev,
+      search: event.target.value,
+    }));
   };
+
+  const handleSortChange = (sort: SortKey) => {
+    setToolbarState((prev) => ({
+      ...prev,
+      sort,
+    }));
+  };
+
+  const handleFiltersApply = (filters: CatalogFilters) => {
+    setToolbarState((prev) => ({
+      ...prev,
+      filters,
+    }));
+  };
+
+  const handleApply = () => {
+    // TODO: Apply search, sorting and filters to the catalog query.
+  };
+
+  const SORT_OPTIONS = [
+    { value: 'popular', label: t('catalog.sortPopular') },
+    { value: 'price_asc', label: t('catalog.sortPriceAsc') },
+    { value: 'price_desc', label: t('catalog.sortPriceDesc') },
+    { value: 'new', label: t('catalog.sortNew') },
+  ] as const satisfies ReadonlyArray<SelectOption<SortKey>>;
 
   const options: FilterOptions | undefined = data
     ? {
@@ -65,13 +101,6 @@ export default function Catalog() {
         platforms: data.catalogFilters.platforms.map(({ id, name }) => ({ id, label: name })),
       }
     : undefined;
-
-  const SORT_OPTIONS = [
-    { value: 'popular', label: t('catalog.sortPopular') },
-    { value: 'price_asc', label: t('catalog.sortPriceAsc') },
-    { value: 'price_desc', label: t('catalog.sortPriceDesc') },
-    { value: 'new', label: t('catalog.sortNew') },
-  ] as const satisfies ReadonlyArray<SelectOption<SortKey>>;
 
   return (
     <section className="catalog" aria-labelledby="catalog-title">
@@ -87,7 +116,19 @@ export default function Catalog() {
         </h1>
         <p className="catalog__description">{t('catalog.description')}</p>
       </header>
-      <div className="catalog__toolbar">
+
+      <CatalogToolbar
+        state={toolbarState}
+        loading={loading}
+        error={!!error}
+        optionsAvailable={!!options}
+        sortOptions={SORT_OPTIONS}
+        onSearchChange={handleSearchChange}
+        onSortChange={handleSortChange}
+        onFilterClick={() => setModalOpen(true)}
+        onApplyClick={handleApply}
+      />
+      {/* <div className="catalog__toolbar">
         <Button
           variant="secondary"
           size="lg"
@@ -122,13 +163,13 @@ export default function Catalog() {
           onChange={setSort}
         />
         <Button className="catalog__toolbar-apply-btn">{t('catalog.applyBtn')}</Button>
-      </div>
+      </div> */}
       {options && (
         <FilterModal
           open={modalOpen}
           options={options}
-          value={filters}
-          onApply={setFilters}
+          value={toolbarState.filters}
+          onApply={handleFiltersApply}
           onClose={() => setModalOpen(false)}
         />
       )}
