@@ -1,0 +1,95 @@
+@use '../../styles/variables' as sd;
+
+.modal {
+  color-scheme: dark;
+  box-sizing: border-box;
+  width: min(40rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: sd.color(text);
+  background: sd.color(surface);
+  border: 1px solid sd.color(border);
+  border-radius: sd.radius(lg);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+  font-family: sd.$sd-font-family;
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  &--lg {
+    width: min(62rem, calc(100vw - 2rem));
+  }
+
+  &::backdrop {
+    background: rgba(3, 10, 19, 0.72);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: calc(100dvh - 2rem - 2px);
+    min-height: 0;
+  }
+
+  &__header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: sd.space(16);
+    padding: sd.space(16) sd.space(24);
+    border-bottom: 1px solid sd.color(border);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  &__close {
+    flex: 0 0 auto;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: sd.space(24);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: sd.color(border) transparent;
+  }
+
+  &__footer {
+    display: flex;
+    flex: 0 0 auto;
+    gap: sd.space(8);
+    padding: sd.space(16) sd.space(24);
+    border-top: 1px solid sd.color(border);
+    background: sd.color(surface);
+  }
+}
+
+[data-theme='light'] .modal {
+  color-scheme: light;
+}
+
+@media (max-width: sd.breakpoints(smallTablet)) {
+  .modal {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+
+    &__header,
+    &__body,
+    &__footer {
+      padding-inline: sd.space(16);
+    }
+  }
+}

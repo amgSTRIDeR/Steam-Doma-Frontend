@@ -1,0 +1,71 @@
+@use '../../styles/variables' as sd;
+
+.tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: sd.space(4) sd.space(12);
+  border: 1px solid transparent;
+  border-radius: sd.radius(pill);
+  font-family: sd.$sd-font-family;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  &--accent {
+    color: sd.color(primary);
+    background: sd.color(primarySoft);
+  }
+
+  &--active {
+    color: sd.color(primaryText);
+    background: sd.color(primary);
+    border-color: sd.color(primary);
+  }
+
+  &--neutral {
+    color: sd.color(sub);
+    background: sd.color(soft);
+  }
+
+  &--success {
+    color: sd.color(success);
+    background: sd.color(successSoft);
+  }
+
+  &--danger {
+    color: sd.color(danger);
+    background: sd.color(dangerSoft);
+  }
+
+  &--interactive {
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color sd.component(transition-fast),
+      color sd.component(transition-fast),
+      border-color sd.component(transition-fast);
+
+    &:focus-visible {
+      outline: 2px solid sd.color(primary);
+      outline-offset: 3px;
+    }
+
+    &.tag--neutral:hover {
+      color: sd.color(text);
+      background: sd.color(border);
+    }
+
+    &.tag--active:hover {
+      background: sd.color(logoHover);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag--interactive {
+    transition: none;
+  }
+}

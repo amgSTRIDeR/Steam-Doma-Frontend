@@ -1,0 +1,140 @@
+@use '../../styles/variables' as sd;
+
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: sd.color(text);
+  background: sd.color(surface);
+  border: 1px solid sd.color(border);
+  border-radius: sd.radius(lg);
+  transition:
+    border-color sd.component(transition-fast),
+    transform sd.component(transition-fast);
+
+  &__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 460 / 215;
+    overflow: hidden;
+    background: sd.color(raised);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform sd.component(transition-slow);
+  }
+
+  &__placeholder {
+    width: 40px;
+    height: 40px;
+    color: sd.color(muted);
+  }
+
+  &__discount {
+    position: absolute;
+    bottom: sd.space(8);
+    left: sd.space(8);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: sd.space(4);
+    padding: sd.space(12) sd.space(12) sd.space(10);
+  }
+
+  &__title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__link {
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__genres {
+    margin: 0;
+    overflow: hidden;
+    color: sd.color(muted);
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: sd.space(8);
+    margin-top: auto;
+    padding-top: sd.space(16);
+  }
+
+  &__old-price {
+    color: sd.color(muted);
+    font-size: 0.75rem;
+    text-decoration: line-through;
+  }
+
+  &__current-price {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--interactive {
+    &:hover,
+    &:focus-within {
+      border-color: sd.color(primary);
+
+      .game-card__image {
+        transform: scale(1.03);
+      }
+    }
+
+    &:has(.game-card__link:focus-visible) {
+      outline: 2px solid sd.color(primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card__image {
+    transition: none;
+  }
+}

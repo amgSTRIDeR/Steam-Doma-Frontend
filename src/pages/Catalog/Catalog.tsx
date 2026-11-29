@@ -2,6 +2,7 @@ import { gql, type TypedDocumentNode } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import Button from '../../components/Button/Button';
 import { FilterModal } from '../../components/FiltersModal/FilterModal';
 import { createDefaultFilters } from '../../components/FiltersModal/filterTypes';
 import type { CatalogFilters, FilterOptions } from '../../components/FiltersModal/filterTypes';
@@ -39,21 +40,6 @@ const CATALOG_FILTERS_QUERY: TypedDocumentNode<CatalogFiltersData> = gql`
   }
 `;
 
-function FilterIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4 7h6m4 0h6M4 17h2m4 0h10"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="7" r="2" fill="currentColor" />
-      <circle cx="8" cy="17" r="2" fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function Catalog() {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery(CATALOG_FILTERS_QUERY);
@@ -78,7 +64,10 @@ export default function Catalog() {
         <p className="catalog__description">{t('catalog.description')}</p>
       </header>
       <div className="catalog__toolbar">
-        <button
+        <Button
+          variant="secondary"
+          size="lg"
+          icon="icon-filter"
           className={[
             'catalog__filter-button',
             loading && 'catalog__filter-button--loading',
@@ -86,15 +75,13 @@ export default function Catalog() {
           ]
             .filter(Boolean)
             .join(' ')}
-          type="button"
           aria-label={loading ? t('catalog.loadingFilters') : t('catalog.filterButton')}
           aria-busy={loading}
           disabled={loading || !options}
           onClick={() => setModalOpen(true)}
         >
-          <FilterIcon />
-          <span>{t('catalog.filterButton')}</span>
-        </button>
+          {t('catalog.filterButton')}
+        </Button>
       </div>
       {options && (
         <FilterModal

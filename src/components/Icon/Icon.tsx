@@ -11,6 +11,7 @@ export type IconName =
   | 'icon-chevron-down'
   | 'icon-chevron-left'
   | 'icon-chevron-right'
+  | 'icon-play'
   | 'icon-search'
   | 'icon-filter'
   | 'icon-sliders'
