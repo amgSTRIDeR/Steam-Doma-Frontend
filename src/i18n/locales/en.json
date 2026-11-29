@@ -173,6 +173,7 @@
     "genres": "Genres",
     "addToCart": "Add to cart",
     "inCart": "In cart",
+    "inCart": "In cart",
     "developer": "Developer",
     "publisher": "Publisher",
     "releaseDate": "Release date",
@@ -210,5 +211,9 @@
     "modals": "Modals",
     "openGame": "Game details",
     "addedToCart": "“{{name}}” added to cart (demo)."
+  },
+  "gameSlider": {
+    "prev": "Previous games",
+    "next": "Next games"
   }
 }
