@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { GameCardData } from '../../types/game';
+import Button from '../../components/Button/Button';
 
 interface CartSummaryProps {
   games: GameCardData[];
@@ -39,48 +40,28 @@ export default function CartSummary({ games }: CartSummaryProps) {
         </div>
 
         <div className="cart__summary-row cart__summary-row--total">
-          <span className="cart__summary-label">{t('cart.summaryTotal', 'Сумма к оплате')}</span>
+          <span className="cart__summary-label-total">
+            {t('cart.summaryTotal', 'Сумма к оплате')}
+          </span>
           <span className="cart__summary-total-price">{formattedTotal}</span>
         </div>
       </div>
 
-      <button
-        type="button"
-        className="cart__checkout-btn"
-        disabled={games.length === 0}
+      <Button
+        variant="primary"
+        className="cart__summary-btn"
+        icon="icon-shopping-bag"
         onClick={() => {
           // Handle checkout
         }}
       >
-        {/* Replace with <Icon name="icon-bag" /> if you have one in your Icon sprite */}
-        <svg
-          className="cart__checkout-icon"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-        <span>{t('cart.checkoutBtn', 'Оформить заказ')}</span>
-      </button>
+        {t('cart.checkoutBtn')}
+      </Button>
 
-      <p className="cart__disclaimer">
-        {t(
-          'cart.disclaimer',
-          'Демонстрационный учебный магазин.\nРеальные платежи не выполняются.',
-        )}
-      </p>
+      <p className="cart__disclaimer">{t('cart.disclaimer')}</p>
 
       <Link to="/catalog" className="cart__continue-btn">
-        {t('cart.continueShopping', 'Продолжить покупки')}
+        {t('cart.continueShopping')}
       </Link>
     </aside>
   );
