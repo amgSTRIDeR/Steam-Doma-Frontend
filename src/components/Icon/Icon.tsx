@@ -73,7 +73,32 @@ export type IconName =
   | 'icon-graphql'
   | 'icon-python'
   | 'icon-postgres'
-  | 'icon-edu';
+  | 'icon-edu'
+  | 'icon-rocket'
+  | 'icon-bolt'
+  | 'icon-leaf'
+  | 'icon-container'
+  | 'icon-cloud'
+  | 'icon-workflow'
+  | 'icon-sword'
+  | 'icon-crosshair'
+  | 'icon-chest'
+  | 'icon-map'
+  | 'icon-shield'
+  | 'icon-joystick'
+  | 'icon-scroll'
+  | 'icon-potion'
+  | 'icon-crown'
+  | 'icon-puzzle'
+  | 'icon-nav-about'
+  | 'icon-nav-home'
+  | 'icon-nav-catalog'
+  | 'icon-nav-cart'
+  | 'icon-nav-profile'
+  | 'icon-nav-settings'
+  | 'icon-skill-tree'
+  | 'icon-crossed-swords'
+  | 'icon-quest-route';
 
 interface IconProps {
   name: IconName;
