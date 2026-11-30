@@ -235,5 +235,24 @@
   "gameSlider": {
     "prev": "Предыдущие игры",
     "next": "Следующие игры"
+  },
+  "cart": {
+    "breadcrumbsLink1": "Главная",
+    "breadcrumbsLink2": "Корзина",
+    "title": "Корзина",
+    "subtitle": "игры добавлены в корзину.",
+    "remove": "Убрать",
+    "subtitle_one": "{{count}} игра добавлена в корзину.",
+    "subtitle_few": "{{count}} игры добавлены в корзину.",
+    "subtitle_many": "{{count}} игр добавлено в корзину.",
+    "subtitle_other": "{{count}} игр добавлено в корзину.",
+    "emptyTitle": "Ваша корзина пуста",
+    "emptyText": "Перейдите в каталог, чтобы выбрать игры.",
+    "summaryTitle": "Итог заказа",
+    "summaryGames": "Игры",
+    "summaryTotal": "Сумма к оплате",
+    "checkoutBtn": "Оформить заказ",
+    "disclaimer": "Демонстрационный учебный магазин.\nРеальные платежи не выполняются.",
+    "continueShopping": "Продолжить покупки"
   }
 }

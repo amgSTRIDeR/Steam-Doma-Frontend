@@ -235,5 +235,22 @@
   "gameSlider": {
     "prev": "Previous games",
     "next": "Next games"
+  },
+  "cart": {
+    "breadcrumbsLink1": "Catalog",
+    "breadcrumbsLink2": "Shopping Cart",
+    "title": "Shopping Cart",
+    "subtitle": "games have been added to the shopping cart.",
+    "remove": "Remove",
+    "subtitle_one": "{{count}} game added to cart.",
+    "subtitle_other": "{{count}} games added to cart.",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Go to the catalog to pick some games.",
+    "summaryTitle": "Order Summary",
+    "summaryGames": "Games",
+    "summaryTotal": "Total",
+    "checkoutBtn": "Checkout",
+    "disclaimer": "Demo educational store.\nNo real payments are processed.",
+    "continueShopping": "Continue shopping"
   }
 }

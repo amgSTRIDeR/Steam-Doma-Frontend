@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import Icon from '../Icon/Icon';
 import Tag from '../Tag/Tag';
@@ -10,6 +11,7 @@ export interface GameCardProps {
   onPreview?: (gameId: string) => void;
   maxGenres?: number;
   className?: string;
+  actions?: ReactNode;
 }
 
 export default function GameCard({
@@ -18,6 +20,7 @@ export default function GameCard({
   onPreview,
   maxGenres = 2,
   className,
+  actions,
 }: GameCardProps) {
   const { t } = useTranslation();
   const price = getGamePrice(game);
@@ -71,6 +74,8 @@ export default function GameCard({
           </span>
         </div>
       </div>
+
+      {actions && <div className="game-card__actions">{actions}</div>}
     </article>
   );
 }

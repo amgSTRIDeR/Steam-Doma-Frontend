@@ -34,4 +34,3 @@ export default function List({ data, className, isIcon }: ListProps) {
     </ul>
   );
 }
-//return <ListItem title={t(el.title)} image={media} key={el.id} />;
