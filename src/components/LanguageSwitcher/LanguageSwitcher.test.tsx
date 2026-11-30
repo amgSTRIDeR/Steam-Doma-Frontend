@@ -1,27 +1,33 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import i18n from '../../i18n/i18n';
+import { afterEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import LanguageSwitcher from './LanguageSwitcher';
 
-describe('About', () => {
-  it('should render switcher and current language', () => {
-    render(<LanguageSwitcher />);
-
-    const trigger = screen.getByRole('button', { name: 'Выбрать язык' });
-
-    expect(within(trigger).getByText(/EN|RU/i)).toBeInTheDocument();
+describe('LanguageSwitcher', () => {
+  afterEach(async () => {
+    await i18n.changeLanguage('ru');
   });
 
-  it('should open language list after click', async () => {
+  it('should render a button that switches to the other language', () => {
+    render(<LanguageSwitcher />);
+
+    expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+
+  it('should toggle between RU and EN on click', async () => {
     const user = userEvent.setup();
     render(<LanguageSwitcher />);
 
-    const trigger = screen.getByRole('button', { name: 'Выбрать язык' });
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveTextContent('ru');
 
-    await user.click(trigger);
+    await user.click(screen.getByRole('button', { name: 'English' }));
+    expect(i18n.resolvedLanguage).toBe('en');
+    expect(screen.getByRole('button')).toHaveTextContent('en');
 
-    expect(screen.getByRole('list')).toBeInTheDocument();
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: 'Русский' }));
+    expect(i18n.resolvedLanguage).toBe('ru');
+    expect(screen.getByRole('button')).toHaveTextContent('ru');
   });
 });
