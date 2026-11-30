@@ -37,6 +37,38 @@
       margin-left: auto;
       flex-shrink: 0;
     }
+
+    @media (max-width: sd.breakpoints(tablet)) {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: auto auto;
+      align-items: start;
+
+      .game-card__body {
+        grid-column: 2 / 3;
+      }
+
+      .game-card__actions {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+
+      .game-card__current-price {
+        margin-left: 0;
+      }
+
+      .game-card__actions {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: sd.breakpoints(tablet)) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: fit-content;
+      margin: 0 auto sd.space(10);
+    }
   }
 
   &__media {
@@ -46,6 +78,14 @@
     aspect-ratio: 460 / 215;
     overflow: hidden;
     background: sd.color(raised);
+
+    @media (max-width: sd.breakpoints(tablet)) {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   &__image {

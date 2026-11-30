@@ -11,7 +11,7 @@ export interface GameCardProps {
   onPreview?: (gameId: string) => void;
   maxGenres?: number;
   className?: string;
-  actions?: ReactNode; // New slot for the "Убрать" button
+  actions?: ReactNode;
 }
 
 export default function GameCard({
