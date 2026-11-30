@@ -17,7 +17,7 @@ export default function List({ data, className, isIcon }: ListProps) {
     <ul className={`list ${className}`}>
       {data.map((el) => {
         const media = isIcon ? (
-          <Icon name={`icon-${el.id}` as IconName} className="list__icon" />
+          <Icon name={el.icon ?? (`icon-${el.id}` as IconName)} className="list__icon" />
         ) : (
           <img src={`./src/assets/images/${el.id}.png`} alt={el.id} />
         );
@@ -26,6 +26,7 @@ export default function List({ data, className, isIcon }: ListProps) {
           <ListItem
             title={t(el.title)}
             text={el.text ? t(el.text) : undefined}
+            points={el.points?.map(({ icon, text }) => ({ icon, text: t(text) }))}
             image={media}
             key={el.id}
           />
