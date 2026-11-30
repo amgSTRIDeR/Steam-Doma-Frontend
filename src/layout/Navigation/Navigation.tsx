@@ -12,6 +12,7 @@ import { useCart } from '../../hooks/useCart';
 export default function Navigation() {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const cartCount = useCart().items.length;
 
   useEffect(() => {
@@ -32,10 +33,14 @@ export default function Navigation() {
         <Container>
           <NavMenu isMenuOpen={isMenuOpen} />
           <Search
+            value={searchQuery}
             labelText="Введите название игры"
             placeholder="Поиск по играм..."
             name="game-search"
-            onChangeHandler={() => console.log('game search')}
+            onChangeHandler={(event) => {
+              setSearchQuery(event.target.value);
+              console.log('game search');
+            }}
           />
           <NavLink to="/cart" className="nav__cart" aria-label={t('navigation.cart')}>
             <span className="nav__icon-tile nav__icon-tile_lg">
