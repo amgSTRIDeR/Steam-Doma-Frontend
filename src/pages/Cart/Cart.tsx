@@ -4,6 +4,7 @@ import Container from '../../components/Container/Container';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import Button from '../../components/Button/Button';
 import GameCard from '../../components/GameCard/GameCard';
+import CartSummary from './CartSummary';
 import type { GameCardData } from '../../types/game';
 
 const INITIAL_GAMES: GameCardData[] = [
@@ -18,7 +19,6 @@ const INITIAL_GAMES: GameCardData[] = [
       'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/525480/header.jpg?t=1701322437',
     genres: [
       {
-        id: '3',
         name: 'RPG',
       },
     ],
@@ -34,15 +34,12 @@ const INITIAL_GAMES: GameCardData[] = [
       'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3632010/f642830426b84f5a5342bf7552652e734ebfc7c0/header.jpg?t=1747606378',
     genres: [
       {
-        id: '25',
         name: 'Adventure',
       },
       {
-        id: '4',
         name: 'Casual',
       },
       {
-        id: '23',
         name: 'Indie',
       },
     ],
@@ -92,6 +89,8 @@ export default function Cart() {
               );
             })}
           </ul>
+
+          <CartSummary games={INITIAL_GAMES} />
         </div>
       </Container>
     </div>
