@@ -73,7 +73,15 @@
   }
 
   &__list {
+    .nav__item {
+      width: 100%;
+    }
+
     @media (max-width: sd.breakpoints(tablet)) {
+      .nav__item {
+        width: fit-content;
+      }
+
       .nav__link {
         display: flex;
         flex-direction: column;
@@ -107,11 +115,6 @@
         grid-column: 8 / 9;
       }
     }
-  }
-
-  &__icon {
-    width: 14px;
-    height: 14px;
   }
 
   &__account {

@@ -3,8 +3,12 @@
 .header {
   color: sd.color(text);
   background: var(--header-gradient-bg);
-  padding: sd.space(16) sd.space(24);
+  padding: sd.space(16) 0;
   border-bottom: 1px solid sd.color(border);
+
+  @media (max-width: sd.breakpoints(tablet)) {
+    padding: sd.space(16) sd.space(24);
+  }
 
   @media (max-width: sd.breakpoints(smallTablet)) {
     padding: sd.space(16);

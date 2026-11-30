@@ -54,7 +54,7 @@
 main {
   flex: 1 0 auto;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: sd.$sd-sidebar-width 1fr;
 
   @media (max-width: sd.breakpoints(tablet)) {
     grid-template-columns: 1fr;

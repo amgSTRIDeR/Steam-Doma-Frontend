@@ -1,16 +1,23 @@
 import { useTranslation } from 'react-i18next';
 import NavigationLink from '../../components/NavigationLink/NavigationLink';
+import type { IconName } from '../../components/Icon/Icon';
 
 type SidebarLinks = 'home' | 'catalog' | 'cart' | 'about';
 
 export default function SidebarNavigation() {
   const { t } = useTranslation();
-  const links: SidebarLinks[] = ['home', 'catalog', 'cart', 'about'];
+  const links: SidebarLinks[] = ['about', 'home', 'catalog', 'cart'];
   const paths: Record<SidebarLinks, string> = {
     about: '/',
     home: '/home',
     catalog: '/catalog',
     cart: '/cart',
+  };
+  const icons: Record<SidebarLinks, IconName> = {
+    about: 'icon-nav-about',
+    home: 'icon-nav-home',
+    catalog: 'icon-nav-catalog',
+    cart: 'icon-nav-cart',
   };
 
   return (
@@ -21,7 +28,7 @@ export default function SidebarNavigation() {
           {links.map((link) => (
             <NavigationLink
               text={t(`navigation.${link}`)}
-              name={`icon-${link}`}
+              name={icons[link]}
               path={paths[link]}
               key={link}
             />
