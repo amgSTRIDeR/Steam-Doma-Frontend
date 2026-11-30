@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import Container from '../../components/Container/Container';
 import List from '../../components/List/List';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import Icon from '../../components/Icon/Icon';
 import { GOALS_DATA, TEAM_DATA, TECH_STACK_DATA } from './aboutData';
 import AboutFooter from './AboutFooter';
 
@@ -31,7 +33,19 @@ export default function About() {
         </section>
         <section className="about__section">
           <h2 className="about__section-title">{t('about.heading3')}</h2>
-          <List data={TECH_STACK_DATA} className="about__list-tech" isIcon />
+          <p className="about__section-description">{t('about.techDescription')}</p>
+          <ul className="about__badges">
+            {TECH_STACK_DATA.map(({ label, color, icon }) => (
+              <li
+                key={label}
+                className="about__badge"
+                style={{ '--badge-color': color } as CSSProperties}
+              >
+                <Icon name={icon} className="about__badge-icon" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </section>
         <AboutFooter />
       </Container>

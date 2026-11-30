@@ -5,7 +5,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  flex-basis: 178px;
+  flex-basis: 180px;
 
   @media (max-width: sd.breakpoints(smallDesktop)) {
     flex-basis: auto;
@@ -16,38 +16,18 @@
     margin-right: auto;
   }
 
-  &__icon {
-    width: sd.space(32);
-    height: sd.space(32);
-    color: sd.color(logo);
-    transition: 0.3s;
+  &__image {
+    display: block;
+    width: auto;
+    height: 60px;
+    transition: filter 0.3s;
 
     @media (max-width: sd.breakpoints(smallTablet)) {
-      width: 24px;
-      height: 24px;
+      height: 40px;
     }
   }
 
-  &__title {
-    font-family: sd.$sd-font-family;
-    font-weight: 700;
-    font-size: 23px;
-    line-height: 1.2;
-    color: sd.color(logoTitle);
-    transition: 0.3s;
-
-    @media (max-width: sd.breakpoints(smallTablet)) {
-      font-size: 18px;
-    }
-  }
-
-  &:hover {
-    .logo__icon {
-      color: sd.color(logoHover);
-    }
-
-    .logo__title {
-      color: sd.color(logoTitleHover);
-    }
+  &:hover &__image {
+    filter: brightness(1.15);
   }
 }

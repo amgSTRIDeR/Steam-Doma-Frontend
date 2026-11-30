@@ -2,7 +2,6 @@
 
 .language-switcher {
   color: sd.color(text);
-  position: relative;
 
   @media (max-width: sd.breakpoints(tablet)) {
     grid-row: 1 / 2;
@@ -13,76 +12,55 @@
   &__trigger {
     display: flex;
     align-items: center;
-    gap: sd.space(10);
-    padding: 10px 5px;
+    justify-content: center;
+    min-width: 40px;
+    padding: 6px 8px;
+    border: none;
+    border-radius: sd.radius(sm);
+    background: sd.color(primarySoft);
+    color: sd.color(primary);
+    overflow: hidden;
+    cursor: pointer;
+    transition: filter 0.25s;
 
-    @media (max-width: sd.breakpoints(tablet)) {
-      color: sd.color(sub);
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid sd.color(primary);
+      outline-offset: 2px;
     }
   }
 
-  &__icon {
-    width: 15px;
-    height: 15px;
-
-    @media (max-width: sd.breakpoints(tablet)) {
-      width: 25px;
-      height: 25px;
-    }
-  }
-
-  &__text {
+  &__code {
+    display: block;
     font-size: 12px;
     font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
+    animation: language-swap 0.3s ease-out;
 
     @media (max-width: sd.breakpoints(tablet)) {
       font-size: 14px;
     }
   }
 
-  &__down {
-    width: 10px;
-    height: 5px;
-
-    @media (max-width: sd.breakpoints(tablet)) {
-      width: 15px;
-      height: 10px;
-    }
-  }
-
-  &__list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    font-size: 14px;
-    height: 0;
-    color: inherit;
-    padding: 0 5px 10px;
-    overflow: hidden;
-    animation: open 0.5s forwards;
-    transition: height ease-in;
-    background: sd.color(headerBg);
-
-    @media (max-width: sd.breakpoints(tablet)) {
-      color: inherit; //sd.color(sub);
-      background: inherit;
-    }
-
-    button {
-      @media (max-width: sd.breakpoints(tablet)) {
-        color: inherit;
-      }
+  @media (prefers-reduced-motion: reduce) {
+    &__code {
+      animation: none;
     }
   }
 }
 
-@keyframes open {
-  0% {
-    height: 0;
+@keyframes language-swap {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
   }
-  100% {
-    height: 45px;
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

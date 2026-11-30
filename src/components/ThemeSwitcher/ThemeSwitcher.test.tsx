@@ -13,30 +13,25 @@ function renderThemeSwitcher() {
 }
 
 describe('ThemeProvider', () => {
-  it('should a button with the correct accessible name', async () => {
+  it('should render a switch with the correct accessible name', () => {
     renderThemeSwitcher();
 
-    expect(screen.getByRole('button', { name: 'Switch theme to dark' })).toBeInTheDocument();
-  });
+    const toggle = screen.getByRole('switch', { name: 'Switch theme to dark' });
 
-  it('should display the sub icon initially', () => {
-    renderThemeSwitcher();
-
-    const button = screen.getByRole('button', { name: 'Switch theme to dark' });
-    const icon = button.querySelector('svg use');
-
-    expect(screen.getByRole('button')).toHaveAccessibleName('Switch theme to dark');
-    expect(icon).toHaveAttribute('href', expect.stringContaining('#icon-moon'));
+    expect(toggle).toBeInTheDocument();
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
   });
 
   it('should switch to dark theme when clicked', async () => {
     const user = userEvent.setup();
     renderThemeSwitcher();
-    const button = screen.getByRole('button', { name: 'Switch theme to dark' });
-    const icon = button.querySelector('svg use');
-    await user.click(button);
+    const toggle = screen.getByRole('switch', { name: 'Switch theme to dark' });
 
-    expect(screen.getByRole('button')).toHaveAccessibleName('Switch theme to light');
-    expect(icon).toHaveAttribute('href', expect.stringContaining('#icon-sun'));
+    await user.click(toggle);
+
+    expect(toggle).toHaveAccessibleName('Switch theme to light');
+    expect(toggle).toHaveAttribute('aria-checked', 'true');
+    expect(toggle).toHaveClass('theme__switch_dark');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   });
 });

@@ -16,7 +16,11 @@ export default function NavigationLink({ path, text, name }: NavigationLinkProps
         end={path === '/'}
         className={({ isActive }) => (isActive ? 'nav__link nav__link_active' : 'nav__link')}
       >
-        {name ? <Icon name={name} className="sidebar__icon" /> : null}
+        {name ? (
+          <span className="nav__icon-tile">
+            <Icon name={name} />
+          </span>
+        ) : null}
         {text}
       </NavLink>
     </li>

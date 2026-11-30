@@ -84,6 +84,7 @@ describe('Navigation', () => {
 
     render(
       <Search
+        value=""
         name="game-search"
         labelText="Введите название игры"
         placeholder="Поиск по играм..."
