@@ -11,7 +11,6 @@ import type { SortKey, CatalogToolbarState } from './CatalogToolBar';
 import { CATALOG_FILTERS_QUERY } from '../../queries/catalogFiltersQuery';
 
 import './_catalog.scss';
-import { CATALOG_FILTERS_QUERY } from '../../queries/catalogFiltersQuery';
 
 export default function Catalog() {
   const { t } = useTranslation();
