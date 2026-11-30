@@ -4,6 +4,10 @@
   padding: sd.space(20);
   background: sd.color(bg);
 
+  @media (max-width: sd.breakpoints(tablet)) {
+    padding-bottom: 90px;
+  }
+
   &__header {
     margin-bottom: sd.space(48);
   }
