@@ -1,4 +1,6 @@
 import type { IconName } from '../../components/Icon/Icon';
+import alekseiPhoto from '../../assets/images/aleksei.png';
+import nataliyaPhoto from '../../assets/images/nataliya.png';
 
 export interface ListItemPoint {
   icon: IconName;
@@ -10,6 +12,7 @@ export interface ListItemData {
   title: string;
   text?: string;
   icon?: IconName;
+  image?: string;
   points?: ListItemPoint[];
 }
 
@@ -37,6 +40,7 @@ export const GOALS_DATA: ListItemData[] = [
 export const TEAM_DATA: ListItemData[] = [
   {
     id: 'aleksei',
+    image: alekseiPhoto,
     title: 'about.teamHeading1',
     text: 'about.teamRole1',
     points: [
@@ -50,6 +54,7 @@ export const TEAM_DATA: ListItemData[] = [
   },
   {
     id: 'nataliya',
+    image: nataliyaPhoto,
     title: 'about.teamHeading2',
     text: 'about.teamRole2',
     points: [

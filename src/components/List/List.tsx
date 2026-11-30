@@ -19,7 +19,7 @@ export default function List({ data, className, isIcon }: ListProps) {
         const media = isIcon ? (
           <Icon name={el.icon ?? (`icon-${el.id}` as IconName)} className="list__icon" />
         ) : (
-          <img src={`./src/assets/images/${el.id}.png`} alt={el.id} />
+          <img src={el.image} alt={el.id} />
         );
 
         return (
