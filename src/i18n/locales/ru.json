@@ -263,5 +263,28 @@
     "checkoutBtn": "Оформить заказ",
     "disclaimer": "Демонстрационный учебный магазин.\nРеальные платежи не выполняются.",
     "continueShopping": "Продолжить покупки"
+  },
+  "payment": {
+    "title": "Оформление заказа",
+    "subtitle": "Демонстрационная оплата",
+    "cardholderName": {
+      "label": "Имя владельца карты",
+      "placeholder": "Имя Фамилия"
+    },
+    "cardNumber": {
+      "label": "Номер карты",
+      "placeholder": "0000 0000 0000 0000"
+    },
+    "expiryDate": {
+      "label": "Срок действия",
+      "placeholder": "MM/YY"
+    },
+    "cvc": {
+      "label": "CVC",
+      "placeholder": "***"
+    },
+    "submitButton": "Подтвердить заказ",
+    "formDisclaimer": "Макет формы. Реальная оплата не производится.",
+    "footerDisclaimer": "Иллюстрация возможного интерфейса, а не работающая форма оплаты."
   }
 }

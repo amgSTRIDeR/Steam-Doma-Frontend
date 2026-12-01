@@ -261,5 +261,28 @@
     "checkoutBtn": "Checkout",
     "disclaimer": "Demo educational store.\nNo real payments are processed.",
     "continueShopping": "Continue shopping"
+  },
+  "payment": {
+    "title": "Checkout",
+    "subtitle": "Demo payment",
+    "cardholderName": {
+      "label": "Cardholder name",
+      "placeholder": "First Last"
+    },
+    "cardNumber": {
+      "label": "Card number",
+      "placeholder": "0000 0000 0000 0000"
+    },
+    "expiryDate": {
+      "label": "Expiry date",
+      "placeholder": "MM/YY"
+    },
+    "cvc": {
+      "label": "CVC",
+      "placeholder": "***"
+    },
+    "submitButton": "Confirm order",
+    "formDisclaimer": "Form mockup. No actual payment is processed.",
+    "footerDisclaimer": "Illustration of a possible interface, not a working payment form."
   }
 }
