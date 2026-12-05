@@ -22,6 +22,59 @@ describe('GameCard', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('reveals the cover after it loads and resets the fade for a new image', () => {
+    const { container, rerender } = render(<GameCard game={discountedGame} />);
+    const image = container.querySelector('img');
+
+    if (!image) throw new Error('Expected the game cover image');
+
+    expect(image).not.toHaveClass('game-card__image--loaded');
+    fireEvent.load(image);
+    expect(image).toHaveClass('game-card__image--loaded');
+
+    const nextImage = 'https://example.com/next-cover.jpg';
+    rerender(<GameCard game={{ ...discountedGame, headerImage: nextImage }} />);
+    const updatedImage = container.querySelector('img');
+
+    if (!updatedImage) throw new Error('Expected the updated game cover image');
+
+    expect(updatedImage).toHaveAttribute('src', nextImage);
+    expect(updatedImage).not.toHaveClass('game-card__image--loaded');
+    fireEvent.load(updatedImage);
+    expect(updatedImage).toHaveClass('game-card__image--loaded');
+  });
+
+  it('toggles the game in the cart from a button beside its price', () => {
+    const onAddToCart = vi.fn();
+    const onRemoveFromCart = vi.fn();
+    const { rerender } = render(
+      <GameCard
+        game={discountedGame}
+        onAddToCart={onAddToCart}
+        onRemoveFromCart={onRemoveFromCart}
+      />,
+    );
+
+    const addButton = screen.getByRole('button', { name: 'В корзину' });
+    expect(addButton.parentElement).toHaveClass('game-card__purchase');
+    expect(addButton.parentElement?.querySelector('.game-card__current-price')).toBeInTheDocument();
+    fireEvent.click(addButton);
+    expect(onAddToCart).toHaveBeenCalledWith(discountedGame);
+
+    rerender(
+      <GameCard
+        game={discountedGame}
+        onAddToCart={onAddToCart}
+        onRemoveFromCart={onRemoveFromCart}
+        inCart
+      />,
+    );
+    const removeButton = screen.getByRole('button', { name: 'Убрать из корзины' });
+    expect(removeButton).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(removeButton);
+    expect(onRemoveFromCart).toHaveBeenCalledWith(discountedGame.id);
+  });
+
   it('calls onSelect with the game id when the card is activated', () => {
     const onSelect = vi.fn();
     render(<GameCard game={discountedGame} onSelect={onSelect} />);

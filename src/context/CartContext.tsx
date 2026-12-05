@@ -6,6 +6,7 @@ export type CartItem = GameCardData;
 export interface CartContextValue {
   items: CartItem[];
   addItem: (game: GameCardData) => void;
+  removeItem: (gameId: string) => void;
   hasItem: (gameId: string) => boolean;
 }
 

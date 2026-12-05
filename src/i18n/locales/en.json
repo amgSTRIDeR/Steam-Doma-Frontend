@@ -28,7 +28,17 @@
     "sortPriceAsc": "price: low to high",
     "sortPriceDesc": "price: high to low",
     "sortNew": "newest",
-    "applyBtn": "Apply"
+    "applyBtn": "Apply",
+    "resultsCount": "Games found: {{count}}",
+    "activeFilters": "Active filters",
+    "removeFilter": "Remove filter: {{filter}}",
+    "gamesLoadError": "Could not load catalog games.",
+    "loadingGames": "Loading games…",
+    "noGames": "No games match the selected criteria.",
+    "pagination": "Catalog pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {{page}} of {{totalPages}}"
   },
   "filtersModal": {
     "title": "Filters",
@@ -156,10 +166,10 @@
         ]
       },
       "storage": {
-        "heading": "Cookies and Local Storage",
+        "heading": "Browser Local Storage",
         "paragraphs": [
-          "Cookies and local storage are used exclusively to remember the selected interface language and theme.",
-          "These settings can be deleted in your browser settings."
+          "Browser local storage is used to remember the selected interface language and theme, and to save the cart contents on this device.",
+          "This data can be deleted in your browser settings."
         ]
       },
       "rights": {
@@ -191,6 +201,7 @@
     "genres": "Genres",
     "addToCart": "Add to cart",
     "inCart": "In cart",
+    "removeFromCart": "Remove from cart",
     "developer": "Developer",
     "publisher": "Publisher",
     "releaseDate": "Release date",
@@ -227,7 +238,7 @@
     "cardsHint": "Click a card to open the game details.",
     "modals": "Modals",
     "openGame": "Game details",
-    "addedToCart": "“{{name}}” added to cart (demo)."
+    "addedToCart": "“{{name}}” added to cart."
   },
   "home": {
     "eyebrow": "DISCOVER NEW WORLDS",

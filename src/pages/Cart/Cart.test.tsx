@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { fireEvent } from '@testing-library/react';
+import { CartProvider } from '../../provider/CartProvider';
+import { useCart } from '../../hooks/useCart';
+import { gameDetail } from '../../test/fixtures/games';
 import Cart from './Cart';
 
 vi.mock('react-i18next', () => ({
@@ -10,48 +13,45 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-describe('Cart', () => {
-  it('renders without errors', () => {
-    render(
+function CartControls() {
+  const { addItem } = useCart();
+
+  return (
+    <button type="button" onClick={() => addItem(gameDetail)}>
+      test.addGame
+    </button>
+  );
+}
+
+function renderCart() {
+  return render(
+    <CartProvider>
       <MemoryRouter>
+        <CartControls />
         <Cart />
-      </MemoryRouter>,
-    );
+      </MemoryRouter>
+    </CartProvider>,
+  );
+}
+
+describe('Cart', () => {
+  it('shows an empty state when no games have been added', () => {
+    renderCart();
 
     expect(screen.getByRole('heading', { level: 1, name: 'cart.title' })).toBeInTheDocument();
-    expect(screen.getByText('.hack//G.U. Last Recode')).toBeInTheDocument();
-    expect(screen.getByText('//signal.')).toBeInTheDocument();
+    expect(screen.getByText('cart.emptyTitle')).toBeInTheDocument();
   });
 
-  it('removes a game when clicking the remove button', () => {
-    render(
-      <MemoryRouter>
-        <Cart />
-      </MemoryRouter>,
-    );
+  it('renders games added to the shared cart and removes them from cart state', () => {
+    renderCart();
+    fireEvent.click(screen.getByRole('button', { name: 'test.addGame' }));
 
-    const removeButtons = screen.getAllByRole('button', { name: 'cart.remove' });
-    expect(removeButtons).toHaveLength(2);
+    expect(screen.getByText(gameDetail.name)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'cart.remove' })).toBeInTheDocument();
 
-    fireEvent.click(removeButtons[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'cart.remove' }));
 
-    expect(screen.queryByText('.hack//G.U. Last Recode')).not.toBeInTheDocument();
-    expect(screen.getByText('//signal.')).toBeInTheDocument();
-    expect(screen.getByText('1 cart.subtitle')).toBeInTheDocument();
-  });
-
-  it('updates the order summary total when an item is removed', () => {
-    render(
-      <MemoryRouter>
-        <Cart />
-      </MemoryRouter>,
-    );
-
-    expect(screen.getAllByText('$56.69').length).toBeGreaterThan(0);
-
-    const removeButtons = screen.getAllByRole('button', { name: 'cart.remove' });
-    fireEvent.click(removeButtons[0]);
-
-    expect(screen.getAllByText('$6.70').length).toBeGreaterThan(0);
+    expect(screen.queryByText(gameDetail.name)).not.toBeInTheDocument();
+    expect(screen.getByText('cart.emptyTitle')).toBeInTheDocument();
   });
 });

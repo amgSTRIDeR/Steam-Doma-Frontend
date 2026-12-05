@@ -25,12 +25,6 @@ interface CatalogToolbarProps {
   readonly onApplyClick: () => void;
 }
 
-export interface CatalogToolbarState {
-  search: string;
-  sort: SortKey;
-  filters: CatalogFilters;
-}
-
 export default function CatalogToolbar({
   state,
   loading,

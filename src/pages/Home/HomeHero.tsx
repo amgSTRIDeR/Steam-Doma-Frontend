@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import Button from '../../components/Button/Button';
@@ -15,6 +16,10 @@ interface HomeHeroProps {
 
 export default function HomeHero({ game, loading = false, onOpen, onPreview }: HomeHeroProps) {
   const { t } = useTranslation();
+  const [imageState, setImageState] = useState<{
+    src: string;
+    status: 'loaded' | 'error';
+  } | null>(null);
   const { data } = useQuery(GAME_DETAILS_QUERY, {
     variables: { id: game?.id ?? '' },
     skip: !game,
@@ -27,6 +32,8 @@ export default function HomeHero({ game, loading = false, onOpen, onPreview }: H
   const details = data?.game?.id === game.id ? data.game : null;
   const price = getGamePrice(game);
   const image = details?.screenshots[0]?.fullUrl ?? game.headerImage;
+  const imageStatus = imageState?.src === image ? imageState.status : undefined;
+  const displayImage = image && imageStatus !== 'error' ? image : null;
   const labels = [
     ...game.genres.slice(0, 2).map(({ name }) => name),
     ...(details?.categories.slice(0, 1).map(({ name }) => name) ?? []),
@@ -34,10 +41,24 @@ export default function HomeHero({ game, loading = false, onOpen, onPreview }: H
 
   return (
     <section
-      className={image ? 'home-hero' : 'home-hero home-hero--no-media'}
+      className={displayImage ? 'home-hero' : 'home-hero home-hero--no-media'}
       aria-labelledby="home-hero-title"
     >
-      {image && <img className="home-hero__backdrop" src={image} alt="" aria-hidden="true" />}
+      {displayImage && (
+        <img
+          className={[
+            'home-hero__backdrop',
+            imageStatus === 'loaded' && 'home-hero__backdrop--loaded',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          src={displayImage}
+          alt=""
+          aria-hidden="true"
+          onLoad={() => setImageState({ src: displayImage, status: 'loaded' })}
+          onError={() => setImageState({ src: displayImage, status: 'error' })}
+        />
+      )}
       <div className="home-hero__content">
         <Tag variant="accent" className="home-hero__badge">
           {t('home.featuredBadge')}
@@ -67,9 +88,21 @@ export default function HomeHero({ game, loading = false, onOpen, onPreview }: H
           {t('home.viewGame')}
         </Button>
       </div>
-      {image && (
-        <div className="home-hero__media">
-          <img className="home-hero__image" src={image} alt="" />
+      {displayImage && (
+        <div
+          className={['home-hero__media', imageStatus !== 'loaded' && 'home-hero__media--loading']
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <img
+            className={['home-hero__image', imageStatus === 'loaded' && 'home-hero__image--loaded']
+              .filter(Boolean)
+              .join(' ')}
+            src={displayImage}
+            alt=""
+            onLoad={() => setImageState({ src: displayImage, status: 'loaded' })}
+            onError={() => setImageState({ src: displayImage, status: 'error' })}
+          />
         </div>
       )}
     </section>
