@@ -5,10 +5,15 @@ export interface CatalogFilterItem {
   name: string;
 }
 
+export interface CatalogCategoryFilterItem {
+  id: number;
+  name: string;
+}
+
 export interface CatalogFiltersData {
   catalogFilters: {
     genres: CatalogFilterItem[];
-    categories: CatalogFilterItem[];
+    categories: CatalogCategoryFilterItem[];
     platforms: CatalogFilterItem[];
   };
 }

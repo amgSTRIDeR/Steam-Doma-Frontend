@@ -15,7 +15,7 @@ describe('PrivacyPolicy', () => {
     expect(screen.getByRole('heading', { name: 'Обработка данных' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Хостинг' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Cookie и локальное хранилище' }),
+      screen.getByRole('heading', { name: 'Локальное хранилище браузера' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Ваши права' })).toBeInTheDocument();
   });

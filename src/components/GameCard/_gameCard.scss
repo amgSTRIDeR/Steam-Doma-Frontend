@@ -86,13 +86,30 @@
       height: 100%;
       object-fit: cover;
     }
+
+    &--loading::before {
+      position: absolute;
+      z-index: 1;
+      content: '';
+      inset: 0;
+      background: sd.color(raised);
+      animation: game-slider-pulse 1.5s ease-in-out infinite;
+    }
   }
 
   &__image {
+    position: relative;
     width: 100%;
     height: 100%;
+    opacity: 0;
     object-fit: cover;
-    transition: transform sd.component(transition-slow);
+    transition:
+      opacity sd.component(transition-normal) ease-in,
+      transform sd.component(transition-slow);
+
+    &--loaded {
+      opacity: 1;
+    }
   }
 
   &__placeholder {
@@ -103,8 +120,15 @@
 
   &__discount {
     position: absolute;
+    z-index: 2;
     bottom: sd.space(8);
     left: sd.space(8);
+  }
+
+  &__cart-toggle {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
   }
 
   &__body {
@@ -174,10 +198,16 @@
   }
 
   &__current-price {
-    margin-left: auto;
     font-size: 1rem;
     font-weight: 750;
     font-variant-numeric: tabular-nums;
+  }
+
+  &__purchase {
+    display: flex;
+    align-items: center;
+    gap: sd.space(8);
+    margin-left: auto;
   }
 
   &--interactive {
@@ -199,7 +229,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .game-card,
-  .game-card__image {
+  .game-card__image,
+  .game-card__media--loading::before {
     transition: none;
+    animation: none;
   }
 }

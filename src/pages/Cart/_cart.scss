@@ -2,6 +2,9 @@
 
 .cart {
   padding: sd.space(20);
+  min-width: 0;
+  container-name: cart;
+  container-type: inline-size;
   background: sd.color(bg);
 
   @media (max-width: sd.breakpoints(tablet)) {
@@ -19,9 +22,53 @@
   &__content {
     display: flex;
     gap: sd.space(20);
+  }
 
-    @media (max-width: sd.breakpoints(burger)) {
+  &__empty {
+    display: grid;
+    justify-items: start;
+    gap: sd.space(12);
+    padding: sd.space(24);
+    color: sd.color(muted);
+    background: sd.color(surface);
+    border: 1px solid sd.color(border);
+    border-radius: sd.radius(lg);
+
+    h2 {
+      color: sd.color(text);
+    }
+  }
+
+  @container cart (max-width: 860px) {
+    .cart__content {
       flex-direction: column;
+    }
+
+    .cart__list,
+    .cart__summary {
+      width: 100%;
+    }
+
+    .cart__list-item .game-card--horizontal {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  @container cart (max-width: 520px) {
+    .cart__list-item .game-card--horizontal {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .cart__list-item .game-card--horizontal .game-card__media {
+      width: 100%;
+      height: auto;
+    }
+
+    .cart__list-item .game-card--horizontal .game-card__actions {
+      margin-left: 0;
     }
   }
 

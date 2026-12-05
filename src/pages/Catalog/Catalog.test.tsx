@@ -1,30 +1,44 @@
-import { gql } from '@apollo/client';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import '../../i18n/i18n';
 import i18n from '../../i18n/i18n';
+import { CartProvider } from '../../provider/CartProvider';
+import { CATALOG_FILTERS_QUERY } from '../../queries/catalogFiltersQuery';
+import { CATALOG_GAMES_QUERY } from '../../queries/catalogGamesQuery';
+import type { CatalogGamesVariables } from '../../queries/catalogGamesQuery';
 import Catalog from './Catalog';
 
-const CATALOG_FILTERS_QUERY = gql`
-  query GetCategories {
-    catalogFilters {
-      genres {
-        id
-        name
-      }
-      categories {
-        id
-        name
-      }
-      platforms {
-        id
-        name
-      }
-    }
-  }
-`;
+const initialGamesVariables: CatalogGamesVariables = {
+  page: 1,
+  pageSize: 12,
+  filters: {
+    search: '',
+    genreIds: [],
+    categoryIds: [],
+    platforms: [],
+    minPriceMinor: 0,
+    maxPriceMinor: 100000,
+    freeOnly: false,
+    discountedOnly: false,
+  },
+  sortBy: 'RECOMMENDATIONS',
+  sortDirection: 'DESC',
+};
+
+const secondPageVariables: CatalogGamesVariables = {
+  ...initialGamesVariables,
+  page: 2,
+};
+
+const genreFilteredVariables: CatalogGamesVariables = {
+  ...initialGamesVariables,
+  filters: {
+    ...initialGamesVariables.filters,
+    genreIds: ['genre-1'],
+  },
+};
 
 const mocks = [
   {
@@ -33,19 +47,94 @@ const mocks = [
       data: {
         catalogFilters: {
           genres: [{ id: 'genre-1', name: 'RPG' }],
-          categories: [{ id: 'category-1', name: 'Single-player' }],
+          categories: [{ id: 12, name: 'Single-player' }],
           platforms: [{ id: 'platform-1', name: 'Windows' }],
+        },
+      },
+    },
+  },
+  {
+    request: { query: CATALOG_GAMES_QUERY, variables: initialGamesVariables },
+    result: {
+      data: {
+        games: {
+          items: [
+            {
+              id: 'game-1',
+              name: 'First Page Game',
+              headerImage: null,
+              isFree: false,
+              priceMinor: 1999,
+              originalCurrency: 'USD',
+              discountPercent: 0,
+              genres: [{ name: 'RPG' }],
+            },
+          ],
+          totalCount: 13,
+          page: 1,
+          pageSize: 12,
         },
       },
     },
   },
 ];
 
+const secondPageMock = {
+  request: { query: CATALOG_GAMES_QUERY, variables: secondPageVariables },
+  result: {
+    data: {
+      games: {
+        items: [
+          {
+            id: 'game-2',
+            name: 'Second Page Game',
+            headerImage: null,
+            isFree: false,
+            priceMinor: 2999,
+            originalCurrency: 'USD',
+            discountPercent: 0,
+            genres: [{ name: 'Adventure' }],
+          },
+        ],
+        totalCount: 13,
+        page: 2,
+        pageSize: 12,
+      },
+    },
+  },
+};
+
+const genreFilteredMock = {
+  request: { query: CATALOG_GAMES_QUERY, variables: genreFilteredVariables },
+  result: {
+    data: {
+      games: {
+        items: [
+          {
+            id: 'rpg-game',
+            name: 'Filtered RPG',
+            headerImage: null,
+            isFree: false,
+            priceMinor: 2499,
+            originalCurrency: 'USD',
+            discountPercent: 0,
+            genres: [{ name: 'RPG' }],
+          },
+        ],
+        totalCount: 4,
+        page: 1,
+        pageSize: 12,
+      },
+    },
+  },
+};
+
 const failedMocks = [
   {
     request: { query: CATALOG_FILTERS_QUERY },
     error: new Error('Catalog filters unavailable'),
   },
+  mocks[1],
 ];
 
 const originalShowModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
@@ -95,7 +184,9 @@ describe('Catalog', () => {
     render(
       <MockedProvider mocks={mocks}>
         <MemoryRouter>
-          <Catalog />
+          <CartProvider>
+            <Catalog />
+          </CartProvider>
         </MemoryRouter>
       </MockedProvider>,
     );
@@ -126,7 +217,9 @@ describe('Catalog', () => {
     render(
       <MockedProvider mocks={failedMocks}>
         <MemoryRouter>
-          <Catalog />
+          <CartProvider>
+            <Catalog />
+          </CartProvider>
         </MemoryRouter>
       </MockedProvider>,
     );
@@ -135,5 +228,45 @@ describe('Catalog', () => {
     expect(filterButton).toBeDisabled();
     expect(filterButton).not.toHaveClass('catalog__filter-button--loading');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('renders games and the server result count with pagination', async () => {
+    await i18n.changeLanguage('en');
+    render(
+      <MockedProvider mocks={[...mocks, secondPageMock]}>
+        <MemoryRouter>
+          <CartProvider>
+            <Catalog />
+          </CartProvider>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+
+    expect(await screen.findByText('First Page Game')).toBeInTheDocument();
+    expect(screen.getByText('Games found: 13')).toBeInTheDocument();
+    expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(await screen.findByText('Second Page Game')).toBeInTheDocument();
+    expect(screen.getByText('Page 2 of 2')).toBeInTheDocument();
+    await i18n.changeLanguage('ru');
+  });
+
+  it('applies a genre from the URL and removes its active filter tag', async () => {
+    await i18n.changeLanguage('en');
+    render(
+      <MockedProvider mocks={[mocks[0], genreFilteredMock, mocks[1]]}>
+        <MemoryRouter initialEntries={['/catalog?genre=genre-1']}>
+          <CartProvider>
+            <Catalog />
+          </CartProvider>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+
+    expect(await screen.findByText('Filtered RPG')).toBeInTheDocument();
+    expect(screen.getByText('Games found: 4')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove filter: RPG' }));
+    expect(await screen.findByText('First Page Game')).toBeInTheDocument();
+    await i18n.changeLanguage('ru');
   });
 });

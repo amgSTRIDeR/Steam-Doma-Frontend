@@ -25,4 +25,5 @@ Object.defineProperty(globalThis, 'ResizeObserver', {
 
 afterEach(() => {
   cleanup();
+  window.localStorage.clear();
 });

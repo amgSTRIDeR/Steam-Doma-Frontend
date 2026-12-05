@@ -2,6 +2,9 @@
 
 .catalog {
   width: 100%;
+  min-width: 0;
+  container-name: catalog;
+  container-type: inline-size;
   padding: sd.space(24);
   color: sd.color(text);
 
@@ -35,17 +38,91 @@
     margin-bottom: sd.space(24);
   }
 
-  &__filter-button {
-    width: 11.625rem;
+  &__results-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: sd.space(16);
+    margin-bottom: sd.space(20);
+  }
 
-    &.button--secondary.catalog__filter-button--error {
-      background: sd.color(dangerSoft);
+  &__count {
+    flex: 0 0 auto;
+    color: sd.color(muted);
+    font-size: 0.875rem;
+  }
+
+  &__active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: sd.space(8);
+  }
+
+  &__games {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: sd.space(16);
+  }
+
+  &__placeholder {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: sd.color(surface);
+    border: 1px solid sd.color(border);
+    border-radius: sd.radius(lg);
+
+    &-media,
+    &-line {
+      background: sd.color(raised);
+      animation: game-slider-pulse 1.5s ease-in-out infinite;
     }
 
-    &--loading .button__label,
-    &--loading .button__icon {
-      animation: catalog-filter-pulse 1.5s ease-in-out infinite;
+    &-media {
+      width: 100%;
+      aspect-ratio: 460 / 215;
     }
+
+    &-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: sd.space(8);
+      padding: sd.space(12);
+    }
+
+    &-line {
+      display: block;
+      height: 12px;
+      border-radius: sd.radius(sm);
+    }
+
+    &-title {
+      width: 72%;
+      height: 16px;
+    }
+
+    &-genres {
+      width: 48%;
+    }
+
+    &-price {
+      width: 30%;
+      height: 18px;
+      margin-top: auto;
+      margin-left: auto;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: sd.space(16);
+    margin-top: sd.space(24);
+    color: sd.color(muted);
+    font-size: 0.875rem;
   }
 
   &__status,
@@ -59,16 +136,84 @@
     align-items: center;
     flex-wrap: wrap;
     gap: sd.space(8);
+  }
 
-    button {
-      padding: sd.space(4) sd.space(8);
-      color: sd.color(primary);
-      background: transparent;
-      border: 0;
-      font: inherit;
-      cursor: pointer;
-      text-decoration: underline;
+  &__filter-button {
+    width: 11.625rem;
+
+    &.button--secondary.catalog__filter-button--error {
+      background: sd.color(dangerSoft);
     }
+
+    &--loading .button__label,
+    &--loading .button__icon {
+      animation: catalog-filter-pulse 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+@container catalog (max-width: 900px) {
+  .catalog__games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container catalog (max-width: 720px) {
+  .catalog__toolbar {
+    display: grid;
+    grid-template-areas:
+      'filters sort'
+      'search search'
+      'apply apply';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: sd.space(12);
+  }
+
+  .catalog__filter-button {
+    grid-area: filters;
+    width: 100%;
+  }
+
+  .catalog__toolbar > .search {
+    grid-area: search;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .catalog__toolbar > .search .search__input-wrapper,
+  .catalog__toolbar > .search .search__input {
+    width: 100%;
+  }
+
+  .catalog__toolbar > .search .search__input {
+    padding-right: 10px;
+    border: 1px solid sd.color(navBorder);
+
+    &::placeholder {
+      opacity: 1;
+    }
+  }
+
+  .catalog__toolbar > .select {
+    grid-area: sort;
+    width: 100%;
+
+    .select__wrapper,
+    .select__input {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  .catalog__toolbar-apply-btn {
+    grid-area: apply;
+    justify-self: end;
+  }
+}
+
+@container catalog (max-width: 560px) {
+  .catalog__games {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -92,9 +237,17 @@
   }
 }
 
+@media (max-width: sd.breakpoints(tablet)) {
+  .catalog {
+    padding-bottom: 90px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .catalog__filter-button--loading .button__label,
-  .catalog__filter-button--loading .button__icon {
+  .catalog__filter-button--loading .button__icon,
+  .catalog__placeholder-media,
+  .catalog__placeholder-line {
     animation: none;
   }
 }

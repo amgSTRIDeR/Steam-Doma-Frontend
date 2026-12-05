@@ -153,8 +153,14 @@
     z-index: -2;
     width: calc(100% + 80px);
     height: calc(100% + 80px);
+    opacity: 0;
     object-fit: cover;
     filter: blur(32px) saturate(1.2);
+    transition: opacity sd.component(transition-normal) ease-in;
+
+    &--loaded {
+      opacity: 1;
+    }
   }
 
   &__content {
@@ -167,18 +173,37 @@
   }
 
   &__media {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: sd.color(raised);
     border-radius: sd.radius(lg);
     box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+
+    &--loading::before {
+      position: absolute;
+      z-index: 1;
+      content: '';
+      inset: 0;
+      background: sd.color(raised);
+      animation: home-pulse 1.5s ease-in-out infinite;
+    }
   }
 
   &__image {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
+    opacity: 0;
     object-fit: contain;
+    transition: opacity sd.component(transition-normal) ease-in;
+
+    &--loaded {
+      opacity: 1;
+    }
   }
 
   &__badge {
@@ -282,7 +307,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home__genre-placeholder,
-  .home-hero--placeholder {
+  .home-hero--placeholder,
+  .home-hero__media--loading::before {
     animation: none;
+  }
+
+  .home-hero__backdrop,
+  .home-hero__image {
+    transition: none;
   }
 }

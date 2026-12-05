@@ -8,6 +8,9 @@ export interface GameSliderProps {
   title: string;
   games: GameCardData[];
   onSelect?: (gameId: string) => void;
+  onAddToCart?: (game: GameCardData) => void;
+  onRemoveFromCart?: (gameId: string) => void;
+  isInCart?: (gameId: string) => boolean;
   onPreview?: (gameId: string) => void;
   action?: ReactNode;
   loading?: boolean;
@@ -19,6 +22,9 @@ export default function GameSlider({
   title,
   games,
   onSelect,
+  onAddToCart,
+  onRemoveFromCart,
+  isInCart,
   onPreview,
   action,
   loading = false,
@@ -102,7 +108,14 @@ export default function GameSlider({
             ))
           : games.map((game) => (
               <li key={game.id} className="game-slider__slide">
-                <GameCard game={game} onSelect={onSelect} onPreview={onPreview} />
+                <GameCard
+                  game={game}
+                  onSelect={onSelect}
+                  onAddToCart={onAddToCart}
+                  onRemoveFromCart={onRemoveFromCart}
+                  inCart={isInCart?.(game.id)}
+                  onPreview={onPreview}
+                />
               </li>
             ))}
       </ul>

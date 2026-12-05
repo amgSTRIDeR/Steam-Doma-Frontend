@@ -35,7 +35,7 @@ export default function Home() {
   const gamesLoading = games.loading && !games.data;
   const gamesFailed = !!games.error && !games.data;
   const genres = filters.data?.catalogFilters.genres ?? EMPTY_GENRES;
-  const { addItem, hasItem } = useCart();
+  const { addItem, removeItem, hasItem } = useCart();
 
   return (
     <section className="home" aria-labelledby="home-title">
@@ -77,6 +77,9 @@ export default function Home() {
           games={recommended}
           loading={gamesLoading}
           onSelect={setSelectedGameId}
+          onAddToCart={addItem}
+          onRemoveFromCart={removeItem}
+          isInCart={hasItem}
           onPreview={preloadGameMedia}
           action={
             <Link to="/catalog" className="home__catalog-link">
