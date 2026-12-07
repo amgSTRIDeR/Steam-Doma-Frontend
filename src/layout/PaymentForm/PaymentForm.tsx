@@ -4,6 +4,13 @@ import Form from '../../components/Form/Form';
 import Input from '../../components/Input/Input';
 import Button from '../../components/Button/Button';
 
+function formatCardNumber(value: string): string {
+  return value
+    .replace(/\D/g, '')
+    .slice(0, 16)
+    .replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+
 export default function PaymentForm() {
   const { t } = useTranslation();
 
@@ -16,7 +23,12 @@ export default function PaymentForm() {
 
   const handleFieldChange =
     (field: keyof typeof cardData) => (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { value } = e.target;
+      let { value } = e.target;
+
+      if (field === 'number') {
+        value = value.replace(/\D/g, '').slice(0, 16);
+      }
+
       setCardData((prev) => ({
         ...prev,
         [field]: value,
@@ -36,7 +48,7 @@ export default function PaymentForm() {
         onChangeHandler={handleFieldChange('name')}
       />
       <Input
-        value={cardData.number}
+        value={formatCardNumber(cardData.number)}
         className="form"
         id="payment-card"
         labelText={t('payment.cardNumber.label')}
