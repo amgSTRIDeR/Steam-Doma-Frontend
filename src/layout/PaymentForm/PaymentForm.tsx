@@ -42,6 +42,7 @@ export default function PaymentForm() {
         labelText={t('payment.cardNumber.label')}
         placeholder={t('payment.cardNumber.placeholder')}
         onChangeHandler={handleFieldChange('number')}
+        maxLength={19}
       />
       <div className="form__row">
         <Input
