@@ -8,6 +8,7 @@ export interface InputProps {
   readonly maxLength?: number;
   readonly placeholder: string;
   readonly autoComplete?: string;
+  readonly inputRef?: React.Ref<HTMLInputElement>;
   //readonly React.HTMLAttributes<HTMLInputElement>['inputMode'];
   readonly onChangeHandler: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -24,6 +25,7 @@ export default function Input({
   maxLength,
   placeholder,
   autoComplete,
+  inputRef,
   onChangeHandler,
 }: InputProps) {
   return (
@@ -32,6 +34,7 @@ export default function Input({
         {labelText}
       </label>
       <input
+        ref={inputRef}
         type={type}
         className={`${className}__input`}
         id={id}
