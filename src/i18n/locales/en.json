@@ -81,6 +81,11 @@
     "filtersUnavailable": "Could not load filters. This feature is temporarily unavailable.",
     "dismiss": "Dismiss"
   },
+  "backendWakeup": {
+    "title": "Starting Steam At Home",
+    "description": "Our server rests when nobody uses it. The first launch may take a little longer.",
+    "hint": "The catalog will load automatically."
+  },
   "about": {
     "breadcrumbsLink1": "Home",
     "breadcrumbsLink2": "About",

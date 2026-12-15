@@ -30,4 +30,13 @@ describe('LanguageSwitcher', () => {
     expect(i18n.resolvedLanguage).toBe('ru');
     expect(screen.getByRole('button')).toHaveTextContent('ru');
   });
+
+  it('saves the selected language to localStorage', async () => {
+    const user = userEvent.setup();
+    render(<LanguageSwitcher />);
+
+    await user.click(screen.getByRole('button', { name: 'English' }));
+
+    expect(window.localStorage.getItem('steam-doma-language-v1')).toBe('en');
+  });
 });

@@ -34,4 +34,13 @@ describe('ThemeProvider', () => {
     expect(toggle).toHaveClass('theme__switch_dark');
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   });
+
+  it('restores the saved theme from localStorage', () => {
+    window.localStorage.setItem('steam-doma-theme-v1', 'dark');
+
+    renderThemeSwitcher();
+
+    expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+  });
 });

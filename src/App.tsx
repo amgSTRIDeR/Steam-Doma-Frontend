@@ -14,6 +14,7 @@ import Settings from './pages/Settings/Settings';
 import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy';
 import Login from './pages/Login/Login';
 import ApiErrorHandler from './components/ApiErrorHandler/ApiErrorHandler';
+import BackendWakeup from './components/BackendWakeup/BackendWakeup';
 import { apolloClient } from './config/apollo';
 
 import './app.scss';
@@ -49,6 +50,7 @@ function App() {
             </Route>
           </Routes>
           <ApiErrorHandler />
+          <BackendWakeup />
         </CartProvider>
       </ThemeProvider>
     </ApolloProvider>

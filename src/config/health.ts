@@ -1,13 +1,31 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import { apolloClient } from './apollo';
 
+export const BACKEND_WAKING_EVENT = 'backend:waking';
+export const BACKEND_READY_EVENT = 'backend:ready';
+export const BACKEND_WAKEUP_DELAY_MS = 1500;
+
 const HEALTH_QUERY: TypedDocumentNode<{ ping: string }> = gql`
   query BackendHealth {
     ping
   }
 `;
 
+function dispatchWindowEvent(eventName: string): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(eventName));
+  }
+}
+
 export async function checkBackendHealth(client = apolloClient): Promise<void> {
+  let wakeupTimer: number | undefined;
+
+  if (typeof window !== 'undefined') {
+    wakeupTimer = window.setTimeout(() => {
+      dispatchWindowEvent(BACKEND_WAKING_EVENT);
+    }, BACKEND_WAKEUP_DELAY_MS);
+  }
+
   try {
     const { data } = await client.query({
       query: HEALTH_QUERY,
@@ -22,5 +40,10 @@ export async function checkBackendHealth(client = apolloClient): Promise<void> {
     console.info('[Backend] GraphQL health check succeeded');
   } catch (error) {
     console.error('[Backend] GraphQL health check failed:', error);
+  } finally {
+    if (wakeupTimer !== undefined) {
+      window.clearTimeout(wakeupTimer);
+    }
+    dispatchWindowEvent(BACKEND_READY_EVENT);
   }
 }
