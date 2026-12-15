@@ -10,7 +10,8 @@
   },
   "search": {
     "label": "Enter game title",
-    "placeholder": "Search games..."
+    "placeholder": "Search games...",
+    "demoNotice": "Search is a demo feature and is not implemented yet."
   },
   "catalog": {
     "breadcrumbsLink1": "Home",
@@ -75,11 +76,23 @@
     "loginUnavailable": "Authentication is not available on the server yet.",
     "backToHome": "Back to home"
   },
+  "profile": {
+    "title": "Profile",
+    "demoNotice": "This is a demo page. Profile functionality has not been implemented at this stage."
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "demoNotice": "This is a demo page. Settings functionality has not been implemented at this stage."
+  },
   "apiErrors": {
     "forbidden": "You do not have access to this section.",
     "requestFailed": "The request failed. Please try again later.",
     "filtersUnavailable": "Could not load filters. This feature is temporarily unavailable.",
     "dismiss": "Dismiss"
+  },
+  "backendWakeup": {
+    "title": "Starting Steam At Home",
+    "description": "Our server rests when nobody uses it. The first launch may take a little longer."
   },
   "about": {
     "breadcrumbsLink1": "Home",

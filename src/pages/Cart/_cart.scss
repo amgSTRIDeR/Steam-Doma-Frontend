@@ -52,11 +52,6 @@
     .cart__list-item .game-card--horizontal {
       width: 100%;
       margin: 0;
-    }
-  }
-
-  @container cart (max-width: 520px) {
-    .cart__list-item .game-card--horizontal {
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -69,6 +64,18 @@
 
     .cart__list-item .game-card--horizontal .game-card__actions {
       margin-left: 0;
+    }
+
+    .cart__list-item .game-card--horizontal .game-card__body {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .cart__list-item .game-card--horizontal .game-card__title {
+      overflow: visible;
+      overflow-wrap: anywhere;
+      text-overflow: clip;
+      white-space: normal;
     }
   }
 

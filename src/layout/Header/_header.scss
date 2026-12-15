@@ -5,6 +5,7 @@
   background: var(--header-gradient-bg);
   padding: sd.space(16) 0;
   border-bottom: 1px solid sd.color(border);
+  transition: color 60ms ease;
 
   @media (max-width: sd.breakpoints(tablet)) {
     padding: sd.space(16) sd.space(24);

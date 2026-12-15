@@ -10,6 +10,22 @@
     position: relative;
   }
 
+  &__notice {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + sd.space(8));
+    left: 0;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 32px));
+    padding: sd.space(8) sd.space(12);
+    color: sd.color(text);
+    background: color-mix(in srgb, sd.color(surface) 94%, transparent);
+    border: 1px solid sd.color(border);
+    border-radius: sd.radius(sm);
+    box-shadow: var(--sd-shadow-sm);
+    @include sd.text(caption);
+  }
+
   &__input {
     width: 260px;
     color: sd.color(text);
@@ -17,11 +33,17 @@
     padding: 10px 16px 10px 45px;
     border-radius: sd.radius(md);
     border: 1px solid sd.color(navBorder);
-    transition: 0.5s ease-in;
+    transition:
+      background-color 60ms ease,
+      width 0.5s ease-in,
+      padding 0.5s ease-in,
+      border-color 0.5s ease-in,
+      color 60ms ease;
 
     &::placeholder {
       font-family: sd.$sd-font-family;
       color: sd.color(sub);
+      transition: color 60ms ease;
       @include sd.text(caption);
     }
 

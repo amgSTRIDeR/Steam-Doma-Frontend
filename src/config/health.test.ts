@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GRAPHQL_URL } from './api';
 import { createApolloClient } from './apollo';
-import { checkBackendHealth } from './health';
+import { checkBackendHealth, getBackendWakeupState, subscribeToBackendWakeup } from './health';
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -55,6 +56,50 @@ describe('checkBackendHealth', () => {
     await checkBackendHealth(client);
 
     expect(consoleError).toHaveBeenCalledWith('[Backend] GraphQL health check failed:', error);
+    client.stop();
+  });
+
+  it('shows a wake-up notice only while the health request is slow', async () => {
+    vi.useFakeTimers();
+    let resolveFetch: (response: Response) => void = () => {};
+    const fetchImplementation = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveFetch = resolve;
+        }),
+    );
+    const client = createApolloClient(fetchImplementation);
+    const wakingListener = vi.fn();
+    const readyListener = vi.fn();
+    const stateListener = vi.fn();
+    window.addEventListener('backend:waking', wakingListener);
+    window.addEventListener('backend:ready', readyListener);
+    const unsubscribe = subscribeToBackendWakeup(stateListener);
+
+    const healthPromise = checkBackendHealth(client);
+
+    await vi.advanceTimersByTimeAsync(299);
+    expect(wakingListener).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect(wakingListener).toHaveBeenCalledTimes(1);
+    expect(getBackendWakeupState()).toBe('waking');
+
+    resolveFetch(
+      new Response(JSON.stringify({ data: { ping: 'pong' } }), {
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    await healthPromise;
+
+    expect(readyListener).toHaveBeenCalledTimes(1);
+    expect(getBackendWakeupState()).toBe('ready');
+    expect(stateListener).toHaveBeenNthCalledWith(1, 'idle');
+    expect(stateListener).toHaveBeenNthCalledWith(2, 'waking');
+    expect(stateListener).toHaveBeenNthCalledWith(3, 'ready');
+    unsubscribe();
+    window.removeEventListener('backend:waking', wakingListener);
+    window.removeEventListener('backend:ready', readyListener);
     client.stop();
   });
 });

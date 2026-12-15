@@ -195,7 +195,9 @@
     color: sd.color(sub);
     padding: sd.space(12) sd.space(16);
     border-radius: sd.radius(sm);
-    transition: 0.5s ease-in;
+    transition:
+      background-color 60ms ease,
+      color 60ms ease;
 
     &:hover {
       background-color: sd.color(soft);
@@ -235,7 +237,7 @@
     border-radius: sd.radius(md);
     background: sd.color(primarySoft);
     transition:
-      background 0.3s,
+      background-color 60ms ease,
       box-shadow 0.3s;
 
     svg {
