@@ -14,7 +14,7 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color sd.component(transition-fast),
+    background-color 60ms ease,
     border-color sd.component(transition-fast),
     color sd.component(transition-fast);
 

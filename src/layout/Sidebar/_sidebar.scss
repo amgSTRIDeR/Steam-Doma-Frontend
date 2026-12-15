@@ -5,6 +5,7 @@
   color: sd.color(sub);
   border-right: 1px solid sd.color(border);
   padding: 0 20px;
+  transition: color 60ms ease;
 
   @media (max-width: sd.breakpoints(tablet)) {
     max-width: 100vw;

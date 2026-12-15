@@ -17,11 +17,17 @@
     padding: 10px 16px 10px 45px;
     border-radius: sd.radius(md);
     border: 1px solid sd.color(navBorder);
-    transition: 0.5s ease-in;
+    transition:
+      background-color 60ms ease,
+      width 0.5s ease-in,
+      padding 0.5s ease-in,
+      border-color 0.5s ease-in,
+      color 60ms ease;
 
     &::placeholder {
       font-family: sd.$sd-font-family;
       color: sd.color(sub);
+      transition: color 60ms ease;
       @include sd.text(caption);
     }
 
