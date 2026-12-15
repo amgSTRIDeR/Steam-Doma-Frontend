@@ -25,6 +25,7 @@
 @use './pages/Components/components';
 @use './components/Select/select';
 @use './pages/Cart/cart';
+@use './components/DemoPage/demoPage';
 
 @include sd.foundation();
 

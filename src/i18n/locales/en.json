@@ -10,7 +10,8 @@
   },
   "search": {
     "label": "Enter game title",
-    "placeholder": "Search games..."
+    "placeholder": "Search games...",
+    "demoNotice": "Search is a demo feature and is not implemented yet."
   },
   "catalog": {
     "breadcrumbsLink1": "Home",
@@ -74,6 +75,14 @@
     "loginTitle": "Sign in",
     "loginUnavailable": "Authentication is not available on the server yet.",
     "backToHome": "Back to home"
+  },
+  "profile": {
+    "title": "Profile",
+    "demoNotice": "This is a demo page. Profile functionality has not been implemented at this stage."
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "demoNotice": "This is a demo page. Settings functionality has not been implemented at this stage."
   },
   "apiErrors": {
     "forbidden": "You do not have access to this section.",

@@ -1,0 +1,30 @@
+@use '../../styles/variables' as sd;
+
+.demo-page {
+  width: 100%;
+  padding: sd.space(32);
+
+  &__notice {
+    max-width: 720px;
+    padding: sd.space(24);
+    background: sd.color(surface);
+    border: 1px solid sd.color(border);
+    border-radius: sd.radius(lg);
+
+    h1 {
+      margin-bottom: sd.space(12);
+    }
+
+    p {
+      color: sd.color(sub);
+    }
+  }
+
+  @media (max-width: sd.breakpoints(smallTablet)) {
+    padding: sd.space(20) sd.space(16);
+
+    &__notice {
+      padding: sd.space(20) sd.space(16);
+    }
+  }
+}
