@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GRAPHQL_URL } from './api';
 import { createApolloClient } from './apollo';
-import { checkBackendHealth } from './health';
+import { checkBackendHealth, getBackendWakeupState, subscribeToBackendWakeup } from './health';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -71,16 +71,19 @@ describe('checkBackendHealth', () => {
     const client = createApolloClient(fetchImplementation);
     const wakingListener = vi.fn();
     const readyListener = vi.fn();
+    const stateListener = vi.fn();
     window.addEventListener('backend:waking', wakingListener);
     window.addEventListener('backend:ready', readyListener);
+    const unsubscribe = subscribeToBackendWakeup(stateListener);
 
     const healthPromise = checkBackendHealth(client);
 
-    await vi.advanceTimersByTimeAsync(1499);
+    await vi.advanceTimersByTimeAsync(299);
     expect(wakingListener).not.toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(1);
     expect(wakingListener).toHaveBeenCalledTimes(1);
+    expect(getBackendWakeupState()).toBe('waking');
 
     resolveFetch(
       new Response(JSON.stringify({ data: { ping: 'pong' } }), {
@@ -90,6 +93,11 @@ describe('checkBackendHealth', () => {
     await healthPromise;
 
     expect(readyListener).toHaveBeenCalledTimes(1);
+    expect(getBackendWakeupState()).toBe('ready');
+    expect(stateListener).toHaveBeenNthCalledWith(1, 'idle');
+    expect(stateListener).toHaveBeenNthCalledWith(2, 'waking');
+    expect(stateListener).toHaveBeenNthCalledWith(3, 'ready');
+    unsubscribe();
     window.removeEventListener('backend:waking', wakingListener);
     window.removeEventListener('backend:ready', readyListener);
     client.stop();

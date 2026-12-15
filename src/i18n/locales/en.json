@@ -83,8 +83,7 @@
   },
   "backendWakeup": {
     "title": "Starting Steam At Home",
-    "description": "Our server rests when nobody uses it. The first launch may take a little longer.",
-    "hint": "The catalog will load automatically."
+    "description": "Our server rests when nobody uses it. The first launch may take a little longer."
   },
   "about": {
     "breadcrumbsLink1": "Home",
